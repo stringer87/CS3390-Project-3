@@ -5,7 +5,7 @@
 | Technology           | Version  | Purpose                                               | Documentation                                                |
 | -------------------- | -------- | ----------------------------------------------------- | ------------------------------------------------------------ |
 | Node.js              | 26.11.1  | JavaScript runtime                                    | [Node.js](https://nodejs.org/)                               |
-| TypeScript           | 5.9.x    | Type-safe development                                 | [TypeScript](https://www.typescriptlang.org/docs/)           |
+| JavaScript / JSX     |          | Application and UI code                               | [React JSX](https://react.dev/learn/writing-markup-with-jsx)  |
 | React                | 19.3.1   | Frontend components and UI                            | [React](https://react.dev/)                                  |
 | Vite                 | 8.3.5    | Frontend development and build tool                   | [Vite](https://vite.dev/)                                    |
 | Phaser               | 4.2.1    | 2D game engine, rendering, animations, and input      | [Phaser](https://phaser.io/)                                 |
@@ -42,7 +42,7 @@
 - **Backend:** Node.js + Express
 - **Database:** PostgreSQL + Prisma
 - **Networking:** REST APIs and optional Colyseus WebSockets
-- **Language:** TypeScript
+- **Language:** JavaScript with JSX
 - **Node.js Version:** 26.11.1
 - **Project Organization:** Client/server monorepo
 
@@ -76,21 +76,20 @@ game/
 │   └── src/
 │       ├── game/
 │       │   ├── scenes/
-│       │   └── config.ts
+│       │   └── config.js
 │       │
 │       ├── components/
 │       ├── networking/
-│       ├── App.tsx
-│       └── main.tsx
+│       ├── App.jsx
+│       └── main.jsx
 │
 ├── server/
 │   ├── package.json
 │   └── src/
-│       ├── index.ts
+│       ├── index.js
 │       ├── routes/
-│       ├── multiplayer/
 │       ├── services/
-│       └── db.ts
+│       └── db.js
 │
 ├── prisma/
 │   ├── schema.prisma
@@ -99,7 +98,7 @@ game/
 ├── shared/
 │   └── types/
 │
-├── prisma.config.ts
+├── prisma.config.js
 ├── .env
 ├── .nvmrc
 ├── package.json
@@ -129,7 +128,7 @@ The project will use **Node.js 26.11.1** for both frontend development and backe
 
 ## 8. Initial Development Priorities
 
-1. Set up React, Vite, TypeScript, and Phaser.
+1. Set up React, Vite, JavaScript, and Phaser.
 2. Create the initial Phaser game scene.
 3. Implement ingredient interactions and drag-and-drop.
 4. Add basic sprite animations.

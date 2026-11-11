@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+  background: #f7f3ed;
+  color: #27201a;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(800px, calc(100% - 2rem));
+  margin: 2rem auto;
+}
+
+.game-canvas {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #262e2a;
+}

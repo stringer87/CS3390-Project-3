@@ -1,0 +1,43 @@
+{
+  "name": "cs3390-project-3",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "concurrently --kill-others --names client,server \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm run dev --workspace=@cs3390/client",
+    "dev:server": "npm run dev --workspace=@cs3390/server",
+    "build": "npm run build --workspace=@cs3390/client",
+    "preview": "npm run preview --workspace=@cs3390/client",
+    "start": "npm run start --workspace=@cs3390/server",
+    "prisma:validate": "prisma validate --config prisma.config.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stringer87/CS3390-Project-3.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/stringer87/CS3390-Project-3/issues"
+  },
+  "homepage": "https://github.com/stringer87/CS3390-Project-3#readme",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": "26.11.1"
+  },
+  "devDependencies": {
+    "concurrently": "10.0.7",
+    "dotenv": "18.0.10",
+    "prisma": "7.10.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  }
+}

@@ -23,5 +23,20 @@ export default class StarterScene extends Phaser.Scene {
       plate.setFillStyle(0xffc875);
       message.setText('Ready to cook!');
     });
+
+    this.ingredient = this.add.circle(100, 100, 20, 0xe74c3c);
+    this.arrows = this.input.keyboard.createCursorKeys();
+  }
+
+  update(_time, delta) {
+    const distance = 200 * delta / 1000;
+
+    if (this.arrows.left.isDown) this.ingredient.x -= distance;
+    if (this.arrows.right.isDown) this.ingredient.x += distance;
+    if (this.arrows.up.isDown) this.ingredient.y -= distance;
+    if (this.arrows.down.isDown) this.ingredient.y += distance;
+
+    this.ingredient.x = Phaser.Math.Clamp(this.ingredient.x, 20, this.scale.width - 20);
+    this.ingredient.y = Phaser.Math.Clamp(this.ingredient.y, 20, this.scale.height - 20);
   }
 }

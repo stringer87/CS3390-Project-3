@@ -1,0 +1,46 @@
+{
+  "width": 1366,
+  "height": 838,
+  "overlays": {
+    "fridge-door": {
+      "file": "fridge-door.png",
+      "x": 0,
+      "y": 0
+    },
+    "oven-door": {
+      "file": "oven-door.png",
+      "x": 0,
+      "y": 0
+    },
+    "stove-pot": {
+      "file": "stove-pot.png",
+      "x": 0,
+      "y": 0
+    },
+    "snow-globe": {
+      "file": "snow-globe.png",
+      "x": 0,
+      "y": 0
+    },
+    "upper-pantry-jar": {
+      "file": "upper-pantry-jar.png",
+      "x": 0,
+      "y": 0
+    },
+    "lower-pantry-jar": {
+      "file": "lower-pantry-jar.png",
+      "x": 0,
+      "y": 0
+    },
+    "sink-side-jars": {
+      "file": "sink-side-jars.png",
+      "x": 0,
+      "y": 0
+    },
+    "counter-spice-jars": {
+      "file": "counter-spice-jars.png",
+      "x": 0,
+      "y": 0
+    }
+  }
+}

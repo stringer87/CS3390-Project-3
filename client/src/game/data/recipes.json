@@ -1,0 +1,466 @@
+[
+  {
+    "id": "sugar_cookies",
+    "version": 1,
+    "name": "Sugar cookies",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 10,
+    "burnTime": 16,
+    "assetKey": "sugar_cookies",
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "egg",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "butter",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "oven",
+        "action": "BAKE",
+        "instruction": "Prepare Sugar cookies at the Oven.",
+        "duration": 10,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "flour",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "egg",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "butter",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "butter_biscuits",
+    "version": 1,
+    "name": "Butter biscuits",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 12,
+    "burnTime": 19,
+    "assetKey": "butter_biscuits",
+    "ingredients": [
+      {
+        "ingredientId": "flour",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "milk",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "butter",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "oven",
+        "action": "BAKE",
+        "instruction": "Prepare Butter biscuits at the Oven.",
+        "duration": 12,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "flour",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "milk",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "butter",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "veggies_stew",
+    "version": 1,
+    "name": "Veggies Stew",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 18,
+    "burnTime": 28,
+    "assetKey": "veggies_stew",
+    "ingredients": [
+      {
+        "ingredientId": "mixed_veggies",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "water",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "flour",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "stove",
+        "action": "COOK",
+        "instruction": "Prepare Veggies Stew at the Stove.",
+        "duration": 18,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "mixed_veggies",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "water",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "flour",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roasted_winter_veggies",
+    "version": 1,
+    "name": "Roasted winter veggies",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 15,
+    "burnTime": 23,
+    "assetKey": "roasted_winter_veggies",
+    "ingredients": [
+      {
+        "ingredientId": "mixed_veggies",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "butter",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "oven",
+        "action": "BAKE",
+        "instruction": "Prepare Roasted winter veggies at the Oven.",
+        "duration": 15,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "mixed_veggies",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "butter",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roasted_chicken",
+    "version": 1,
+    "name": "Roasted chicken",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 22,
+    "burnTime": 32,
+    "assetKey": "roasted_chicken",
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "butter",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "oven",
+        "action": "BAKE",
+        "instruction": "Prepare Roasted chicken at the Oven.",
+        "duration": 22,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "chicken",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "butter",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snowy_mashed_potatoes",
+    "version": 1,
+    "name": "Snowy mashed potatoes",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 14,
+    "burnTime": 22,
+    "assetKey": "snowy_mashed_potatoes",
+    "ingredients": [
+      {
+        "ingredientId": "potato",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "milk",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "butter",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "stove",
+        "action": "COOK",
+        "instruction": "Prepare Snowy mashed potatoes at the Stove.",
+        "duration": 14,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "potato",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "milk",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "butter",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elf_potato_pancakes",
+    "version": 1,
+    "name": "Elf potato pancakes",
+    "difficulty": "EASY",
+    "availableInitially": false,
+    "cookingTime": 12,
+    "burnTime": 17,
+    "assetKey": "elf_potato_pancakes",
+    "ingredients": [
+      {
+        "ingredientId": "potato",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "flour",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "egg",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "stove",
+        "action": "COOK",
+        "instruction": "Prepare Elf potato pancakes at the Stove.",
+        "duration": 12,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "potato",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "flour",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "egg",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "winter_potato_soup",
+    "version": 1,
+    "name": "Winter potato soup",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 20,
+    "burnTime": 30,
+    "assetKey": "winter_potato_soup",
+    "ingredients": [
+      {
+        "ingredientId": "potato",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "mixed_veggies",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "water",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "stove",
+        "action": "COOK",
+        "instruction": "Prepare Winter potato soup at the Stove.",
+        "duration": 20,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "potato",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "mixed_veggies",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "water",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chicken_pot_pie",
+    "version": 1,
+    "name": "Chicken pot pie",
+    "difficulty": "EASY",
+    "availableInitially": false,
+    "cookingTime": 25,
+    "burnTime": 35,
+    "assetKey": "chicken_pot_pie",
+    "ingredients": [
+      {
+        "ingredientId": "chicken",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "milk",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "flour",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "water",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "mixed_veggies",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "oven",
+        "action": "BAKE",
+        "instruction": "Prepare Chicken pot pie at the Oven.",
+        "duration": 25,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "chicken",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "milk",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "flour",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "water",
+            "quantity": 1
+          },
+          {
+            "ingredientId": "mixed_veggies",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salad",
+    "version": 1,
+    "name": "Salad",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 0,
+    "burnTime": null,
+    "assetKey": "salad",
+    "ingredients": [
+      {
+        "ingredientId": "mixed_veggies",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "cutting_board",
+        "action": "CHOP",
+        "instruction": "Prepare Salad at the Cutting Board.",
+        "duration": 0,
+        "isRequired": true,
+        "ingredients": [
+          {
+            "ingredientId": "mixed_veggies",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  }
+]

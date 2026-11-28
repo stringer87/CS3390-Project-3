@@ -51,12 +51,9 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Recipe: 'Recipe',
-  Ingredient: 'Ingredient',
-  Station: 'Station',
-  RecipeIngredient: 'RecipeIngredient',
-  RecipeStep: 'RecipeStep',
-  RecipeStepIngredient: 'RecipeStepIngredient'
+  Player: 'Player',
+  RecipeAttempt: 'RecipeAttempt',
+  PlayerRecipeProgress: 'PlayerRecipeProgress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -66,82 +63,43 @@ export type ModelName = (typeof ModelName)[keyof typeof ModelName]
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
-  ReadUncommitted: 'ReadUncommitted',
-  ReadCommitted: 'ReadCommitted',
-  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const RecipeScalarFieldEnum = {
+export const PlayerScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  description: 'description',
-  cookingTime: 'cookingTime',
-  burnTime: 'burnTime',
-  difficulty: 'difficulty',
-  isHidden: 'isHidden',
-  assetKey: 'assetKey'
+  username: 'username',
+  displayName: 'displayName',
+  createdAt: 'createdAt'
 } as const
 
-export type RecipeScalarFieldEnum = (typeof RecipeScalarFieldEnum)[keyof typeof RecipeScalarFieldEnum]
+export type PlayerScalarFieldEnum = (typeof PlayerScalarFieldEnum)[keyof typeof PlayerScalarFieldEnum]
 
 
-export const IngredientScalarFieldEnum = {
+export const RecipeAttemptScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  category: 'category',
-  assetKey: 'assetKey'
-} as const
-
-export type IngredientScalarFieldEnum = (typeof IngredientScalarFieldEnum)[keyof typeof IngredientScalarFieldEnum]
-
-
-export const StationScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  description: 'description',
-  actionType: 'actionType',
-  assetKey: 'assetKey'
-} as const
-
-export type StationScalarFieldEnum = (typeof StationScalarFieldEnum)[keyof typeof StationScalarFieldEnum]
-
-
-export const RecipeIngredientScalarFieldEnum = {
-  id: 'id',
+  playerId: 'playerId',
   recipeId: 'recipeId',
-  ingredientId: 'ingredientId',
-  quantity: 'quantity'
+  recipeVersion: 'recipeVersion',
+  score: 'score',
+  completed: 'completed',
+  durationMs: 'durationMs',
+  finishedAt: 'finishedAt'
 } as const
 
-export type RecipeIngredientScalarFieldEnum = (typeof RecipeIngredientScalarFieldEnum)[keyof typeof RecipeIngredientScalarFieldEnum]
+export type RecipeAttemptScalarFieldEnum = (typeof RecipeAttemptScalarFieldEnum)[keyof typeof RecipeAttemptScalarFieldEnum]
 
 
-export const RecipeStepScalarFieldEnum = {
-  id: 'id',
+export const PlayerRecipeProgressScalarFieldEnum = {
+  playerId: 'playerId',
   recipeId: 'recipeId',
-  stationId: 'stationId',
-  stepOrder: 'stepOrder',
-  action: 'action',
-  instruction: 'instruction',
-  duration: 'duration',
-  isRequired: 'isRequired'
+  unlockedAt: 'unlockedAt'
 } as const
 
-export type RecipeStepScalarFieldEnum = (typeof RecipeStepScalarFieldEnum)[keyof typeof RecipeStepScalarFieldEnum]
-
-
-export const RecipeStepIngredientScalarFieldEnum = {
-  id: 'id',
-  recipeStepId: 'recipeStepId',
-  ingredientId: 'ingredientId',
-  quantity: 'quantity'
-} as const
-
-export type RecipeStepIngredientScalarFieldEnum = (typeof RecipeStepIngredientScalarFieldEnum)[keyof typeof RecipeStepIngredientScalarFieldEnum]
+export type PlayerRecipeProgressScalarFieldEnum = (typeof PlayerRecipeProgressScalarFieldEnum)[keyof typeof PlayerRecipeProgressScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -150,20 +108,4 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 

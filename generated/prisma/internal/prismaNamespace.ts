@@ -397,12 +397,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  Recipe: 'Recipe',
-  Ingredient: 'Ingredient',
-  Station: 'Station',
-  RecipeIngredient: 'RecipeIngredient',
-  RecipeStep: 'RecipeStep',
-  RecipeStepIngredient: 'RecipeStepIngredient'
+  Player: 'Player',
+  RecipeAttempt: 'RecipeAttempt',
+  PlayerRecipeProgress: 'PlayerRecipeProgress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,451 +415,229 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "recipe" | "ingredient" | "station" | "recipeIngredient" | "recipeStep" | "recipeStepIngredient"
+    modelProps: "player" | "recipeAttempt" | "playerRecipeProgress"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
-    Recipe: {
-      payload: Prisma.$RecipePayload<ExtArgs>
-      fields: Prisma.RecipeFieldRefs
+    Player: {
+      payload: Prisma.$PlayerPayload<ExtArgs>
+      fields: Prisma.PlayerFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.RecipeFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload> | null
+          args: Prisma.PlayerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.RecipeFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>
+          args: Prisma.PlayerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>
         }
         findFirst: {
-          args: Prisma.RecipeFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload> | null
+          args: Prisma.PlayerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.RecipeFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>
+          args: Prisma.PlayerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>
         }
         findMany: {
-          args: Prisma.RecipeFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>[]
+          args: Prisma.PlayerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>[]
         }
         create: {
-          args: Prisma.RecipeCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>
+          args: Prisma.PlayerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>
         }
         createMany: {
-          args: Prisma.RecipeCreateManyArgs<ExtArgs>
+          args: Prisma.PlayerCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.RecipeCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>[]
+          args: Prisma.PlayerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>[]
         }
         delete: {
-          args: Prisma.RecipeDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>
+          args: Prisma.PlayerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>
         }
         update: {
-          args: Prisma.RecipeUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>
+          args: Prisma.PlayerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>
         }
         deleteMany: {
-          args: Prisma.RecipeDeleteManyArgs<ExtArgs>
+          args: Prisma.PlayerDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.RecipeUpdateManyArgs<ExtArgs>
+          args: Prisma.PlayerUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.RecipeUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>[]
+          args: Prisma.PlayerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>[]
         }
         upsert: {
-          args: Prisma.RecipeUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipePayload>
+          args: Prisma.PlayerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerPayload>
         }
         aggregate: {
-          args: Prisma.RecipeAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRecipe>
+          args: Prisma.PlayerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlayer>
         }
         groupBy: {
-          args: Prisma.RecipeGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeGroupByOutputType>[]
+          args: Prisma.PlayerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerGroupByOutputType>[]
         }
         count: {
-          args: Prisma.RecipeCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeCountAggregateOutputType> | number
+          args: Prisma.PlayerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerCountAggregateOutputType> | number
         }
       }
     }
-    Ingredient: {
-      payload: Prisma.$IngredientPayload<ExtArgs>
-      fields: Prisma.IngredientFieldRefs
+    RecipeAttempt: {
+      payload: Prisma.$RecipeAttemptPayload<ExtArgs>
+      fields: Prisma.RecipeAttemptFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.IngredientFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload> | null
+          args: Prisma.RecipeAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.IngredientFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
+          args: Prisma.RecipeAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>
         }
         findFirst: {
-          args: Prisma.IngredientFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload> | null
+          args: Prisma.RecipeAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.IngredientFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
+          args: Prisma.RecipeAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>
         }
         findMany: {
-          args: Prisma.IngredientFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>[]
+          args: Prisma.RecipeAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>[]
         }
         create: {
-          args: Prisma.IngredientCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
+          args: Prisma.RecipeAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>
         }
         createMany: {
-          args: Prisma.IngredientCreateManyArgs<ExtArgs>
+          args: Prisma.RecipeAttemptCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.IngredientCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>[]
+          args: Prisma.RecipeAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>[]
         }
         delete: {
-          args: Prisma.IngredientDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
+          args: Prisma.RecipeAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>
         }
         update: {
-          args: Prisma.IngredientUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
+          args: Prisma.RecipeAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>
         }
         deleteMany: {
-          args: Prisma.IngredientDeleteManyArgs<ExtArgs>
+          args: Prisma.RecipeAttemptDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.IngredientUpdateManyArgs<ExtArgs>
+          args: Prisma.RecipeAttemptUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.IngredientUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>[]
+          args: Prisma.RecipeAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>[]
         }
         upsert: {
-          args: Prisma.IngredientUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$IngredientPayload>
+          args: Prisma.RecipeAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeAttemptPayload>
         }
         aggregate: {
-          args: Prisma.IngredientAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateIngredient>
+          args: Prisma.RecipeAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecipeAttempt>
         }
         groupBy: {
-          args: Prisma.IngredientGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientGroupByOutputType>[]
+          args: Prisma.RecipeAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecipeAttemptGroupByOutputType>[]
         }
         count: {
-          args: Prisma.IngredientCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.IngredientCountAggregateOutputType> | number
+          args: Prisma.RecipeAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecipeAttemptCountAggregateOutputType> | number
         }
       }
     }
-    Station: {
-      payload: Prisma.$StationPayload<ExtArgs>
-      fields: Prisma.StationFieldRefs
+    PlayerRecipeProgress: {
+      payload: Prisma.$PlayerRecipeProgressPayload<ExtArgs>
+      fields: Prisma.PlayerRecipeProgressFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.StationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload> | null
+          args: Prisma.PlayerRecipeProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.StationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>
+          args: Prisma.PlayerRecipeProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>
         }
         findFirst: {
-          args: Prisma.StationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload> | null
+          args: Prisma.PlayerRecipeProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.StationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>
+          args: Prisma.PlayerRecipeProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>
         }
         findMany: {
-          args: Prisma.StationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>[]
+          args: Prisma.PlayerRecipeProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>[]
         }
         create: {
-          args: Prisma.StationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>
+          args: Prisma.PlayerRecipeProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>
         }
         createMany: {
-          args: Prisma.StationCreateManyArgs<ExtArgs>
+          args: Prisma.PlayerRecipeProgressCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.StationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>[]
+          args: Prisma.PlayerRecipeProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>[]
         }
         delete: {
-          args: Prisma.StationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>
+          args: Prisma.PlayerRecipeProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>
         }
         update: {
-          args: Prisma.StationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>
+          args: Prisma.PlayerRecipeProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>
         }
         deleteMany: {
-          args: Prisma.StationDeleteManyArgs<ExtArgs>
+          args: Prisma.PlayerRecipeProgressDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.StationUpdateManyArgs<ExtArgs>
+          args: Prisma.PlayerRecipeProgressUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.StationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>[]
+          args: Prisma.PlayerRecipeProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>[]
         }
         upsert: {
-          args: Prisma.StationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$StationPayload>
+          args: Prisma.PlayerRecipeProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerRecipeProgressPayload>
         }
         aggregate: {
-          args: Prisma.StationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateStation>
+          args: Prisma.PlayerRecipeProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlayerRecipeProgress>
         }
         groupBy: {
-          args: Prisma.StationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StationGroupByOutputType>[]
+          args: Prisma.PlayerRecipeProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerRecipeProgressGroupByOutputType>[]
         }
         count: {
-          args: Prisma.StationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.StationCountAggregateOutputType> | number
-        }
-      }
-    }
-    RecipeIngredient: {
-      payload: Prisma.$RecipeIngredientPayload<ExtArgs>
-      fields: Prisma.RecipeIngredientFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.RecipeIngredientFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.RecipeIngredientFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>
-        }
-        findFirst: {
-          args: Prisma.RecipeIngredientFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.RecipeIngredientFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>
-        }
-        findMany: {
-          args: Prisma.RecipeIngredientFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>[]
-        }
-        create: {
-          args: Prisma.RecipeIngredientCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>
-        }
-        createMany: {
-          args: Prisma.RecipeIngredientCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.RecipeIngredientCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>[]
-        }
-        delete: {
-          args: Prisma.RecipeIngredientDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>
-        }
-        update: {
-          args: Prisma.RecipeIngredientUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>
-        }
-        deleteMany: {
-          args: Prisma.RecipeIngredientDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.RecipeIngredientUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.RecipeIngredientUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>[]
-        }
-        upsert: {
-          args: Prisma.RecipeIngredientUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeIngredientPayload>
-        }
-        aggregate: {
-          args: Prisma.RecipeIngredientAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRecipeIngredient>
-        }
-        groupBy: {
-          args: Prisma.RecipeIngredientGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeIngredientGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.RecipeIngredientCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeIngredientCountAggregateOutputType> | number
-        }
-      }
-    }
-    RecipeStep: {
-      payload: Prisma.$RecipeStepPayload<ExtArgs>
-      fields: Prisma.RecipeStepFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.RecipeStepFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.RecipeStepFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>
-        }
-        findFirst: {
-          args: Prisma.RecipeStepFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.RecipeStepFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>
-        }
-        findMany: {
-          args: Prisma.RecipeStepFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>[]
-        }
-        create: {
-          args: Prisma.RecipeStepCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>
-        }
-        createMany: {
-          args: Prisma.RecipeStepCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.RecipeStepCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>[]
-        }
-        delete: {
-          args: Prisma.RecipeStepDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>
-        }
-        update: {
-          args: Prisma.RecipeStepUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>
-        }
-        deleteMany: {
-          args: Prisma.RecipeStepDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.RecipeStepUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.RecipeStepUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>[]
-        }
-        upsert: {
-          args: Prisma.RecipeStepUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepPayload>
-        }
-        aggregate: {
-          args: Prisma.RecipeStepAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRecipeStep>
-        }
-        groupBy: {
-          args: Prisma.RecipeStepGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeStepGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.RecipeStepCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeStepCountAggregateOutputType> | number
-        }
-      }
-    }
-    RecipeStepIngredient: {
-      payload: Prisma.$RecipeStepIngredientPayload<ExtArgs>
-      fields: Prisma.RecipeStepIngredientFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.RecipeStepIngredientFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.RecipeStepIngredientFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>
-        }
-        findFirst: {
-          args: Prisma.RecipeStepIngredientFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.RecipeStepIngredientFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>
-        }
-        findMany: {
-          args: Prisma.RecipeStepIngredientFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>[]
-        }
-        create: {
-          args: Prisma.RecipeStepIngredientCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>
-        }
-        createMany: {
-          args: Prisma.RecipeStepIngredientCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.RecipeStepIngredientCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>[]
-        }
-        delete: {
-          args: Prisma.RecipeStepIngredientDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>
-        }
-        update: {
-          args: Prisma.RecipeStepIngredientUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>
-        }
-        deleteMany: {
-          args: Prisma.RecipeStepIngredientDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.RecipeStepIngredientUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.RecipeStepIngredientUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>[]
-        }
-        upsert: {
-          args: Prisma.RecipeStepIngredientUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecipeStepIngredientPayload>
-        }
-        aggregate: {
-          args: Prisma.RecipeStepIngredientAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateRecipeStepIngredient>
-        }
-        groupBy: {
-          args: Prisma.RecipeStepIngredientGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeStepIngredientGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.RecipeStepIngredientCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.RecipeStepIngredientCountAggregateOutputType> | number
+          args: Prisma.PlayerRecipeProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerRecipeProgressCountAggregateOutputType> | number
         }
       }
     }
@@ -896,82 +671,43 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
-  ReadUncommitted: 'ReadUncommitted',
-  ReadCommitted: 'ReadCommitted',
-  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
-export const RecipeScalarFieldEnum = {
+export const PlayerScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  description: 'description',
-  cookingTime: 'cookingTime',
-  burnTime: 'burnTime',
-  difficulty: 'difficulty',
-  isHidden: 'isHidden',
-  assetKey: 'assetKey'
+  username: 'username',
+  displayName: 'displayName',
+  createdAt: 'createdAt'
 } as const
 
-export type RecipeScalarFieldEnum = (typeof RecipeScalarFieldEnum)[keyof typeof RecipeScalarFieldEnum]
+export type PlayerScalarFieldEnum = (typeof PlayerScalarFieldEnum)[keyof typeof PlayerScalarFieldEnum]
 
 
-export const IngredientScalarFieldEnum = {
+export const RecipeAttemptScalarFieldEnum = {
   id: 'id',
-  name: 'name',
-  category: 'category',
-  assetKey: 'assetKey'
-} as const
-
-export type IngredientScalarFieldEnum = (typeof IngredientScalarFieldEnum)[keyof typeof IngredientScalarFieldEnum]
-
-
-export const StationScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  description: 'description',
-  actionType: 'actionType',
-  assetKey: 'assetKey'
-} as const
-
-export type StationScalarFieldEnum = (typeof StationScalarFieldEnum)[keyof typeof StationScalarFieldEnum]
-
-
-export const RecipeIngredientScalarFieldEnum = {
-  id: 'id',
+  playerId: 'playerId',
   recipeId: 'recipeId',
-  ingredientId: 'ingredientId',
-  quantity: 'quantity'
+  recipeVersion: 'recipeVersion',
+  score: 'score',
+  completed: 'completed',
+  durationMs: 'durationMs',
+  finishedAt: 'finishedAt'
 } as const
 
-export type RecipeIngredientScalarFieldEnum = (typeof RecipeIngredientScalarFieldEnum)[keyof typeof RecipeIngredientScalarFieldEnum]
+export type RecipeAttemptScalarFieldEnum = (typeof RecipeAttemptScalarFieldEnum)[keyof typeof RecipeAttemptScalarFieldEnum]
 
 
-export const RecipeStepScalarFieldEnum = {
-  id: 'id',
+export const PlayerRecipeProgressScalarFieldEnum = {
+  playerId: 'playerId',
   recipeId: 'recipeId',
-  stationId: 'stationId',
-  stepOrder: 'stepOrder',
-  action: 'action',
-  instruction: 'instruction',
-  duration: 'duration',
-  isRequired: 'isRequired'
+  unlockedAt: 'unlockedAt'
 } as const
 
-export type RecipeStepScalarFieldEnum = (typeof RecipeStepScalarFieldEnum)[keyof typeof RecipeStepScalarFieldEnum]
-
-
-export const RecipeStepIngredientScalarFieldEnum = {
-  id: 'id',
-  recipeStepId: 'recipeStepId',
-  ingredientId: 'ingredientId',
-  quantity: 'quantity'
-} as const
-
-export type RecipeStepIngredientScalarFieldEnum = (typeof RecipeStepIngredientScalarFieldEnum)[keyof typeof RecipeStepIngredientScalarFieldEnum]
+export type PlayerRecipeProgressScalarFieldEnum = (typeof PlayerRecipeProgressScalarFieldEnum)[keyof typeof PlayerRecipeProgressScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -980,22 +716,6 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -1012,13 +732,6 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
 
 
 /**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
  * Reference to a field of type 'String'
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
@@ -1026,23 +739,9 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
 
 
 /**
- * Reference to a field of type 'String[]'
+ * Reference to a field of type 'DateTime'
  */
-export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
-
-
-/**
- * Reference to a field of type 'Difficulty'
- */
-export type EnumDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Difficulty'>
-    
-
-
-/**
- * Reference to a field of type 'Difficulty[]'
- */
-export type ListEnumDifficultyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Difficulty[]'>
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
@@ -1054,44 +753,9 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'IngredientCategory'
- */
-export type EnumIngredientCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IngredientCategory'>
-    
-
-
-/**
- * Reference to a field of type 'IngredientCategory[]'
- */
-export type ListEnumIngredientCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'IngredientCategory[]'>
-    
-
-
-/**
- * Reference to a field of type 'CookingAction'
- */
-export type EnumCookingActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CookingAction'>
-    
-
-
-/**
- * Reference to a field of type 'CookingAction[]'
- */
-export type ListEnumCookingActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CookingAction[]'>
-    
-
-
-/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 /**
@@ -1245,12 +909,9 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
  */
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
-  recipe?: Prisma.RecipeOmit
-  ingredient?: Prisma.IngredientOmit
-  station?: Prisma.StationOmit
-  recipeIngredient?: Prisma.RecipeIngredientOmit
-  recipeStep?: Prisma.RecipeStepOmit
-  recipeStepIngredient?: Prisma.RecipeStepIngredientOmit
+  player?: Prisma.PlayerOmit
+  recipeAttempt?: Prisma.RecipeAttemptOmit
+  playerRecipeProgress?: Prisma.PlayerRecipeProgressOmit
 }
 
 /* Types for Logging */

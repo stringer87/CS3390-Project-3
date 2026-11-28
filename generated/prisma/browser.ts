@@ -18,32 +18,17 @@ export { Prisma }
 export * as $Enums from './enums.ts'
 export * from './enums.ts';
 /**
- * Model Recipe
+ * Model Player
  * 
  */
-export type Recipe = Prisma.RecipeModel
+export type Player = Prisma.PlayerModel
 /**
- * Model Ingredient
+ * Model RecipeAttempt
  * 
  */
-export type Ingredient = Prisma.IngredientModel
+export type RecipeAttempt = Prisma.RecipeAttemptModel
 /**
- * Model Station
+ * Model PlayerRecipeProgress
  * 
  */
-export type Station = Prisma.StationModel
-/**
- * Model RecipeIngredient
- * 
- */
-export type RecipeIngredient = Prisma.RecipeIngredientModel
-/**
- * Model RecipeStep
- * 
- */
-export type RecipeStep = Prisma.RecipeStepModel
-/**
- * Model RecipeStepIngredient
- * 
- */
-export type RecipeStepIngredient = Prisma.RecipeStepIngredientModel
+export type PlayerRecipeProgress = Prisma.PlayerRecipeProgressModel

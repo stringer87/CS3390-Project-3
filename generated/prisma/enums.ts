@@ -9,45 +9,7 @@
 * 🟢 You can import this file directly.
 */
 
-export const Difficulty = {
-  EASY: 'EASY',
-  MEDIUM: 'MEDIUM',
-  HARD: 'HARD'
-} as const
-
-export type Difficulty = (typeof Difficulty)[keyof typeof Difficulty]
 
 
-export const IngredientCategory = {
-  DRY_GOODS: 'DRY_GOODS',
-  PROTEIN: 'PROTEIN',
-  DAIRY: 'DAIRY',
-  VEGETABLE: 'VEGETABLE',
-  FRUIT: 'FRUIT',
-  LIQUID: 'LIQUID',
-  SEASONING: 'SEASONING'
-} as const
-
-export type IngredientCategory = (typeof IngredientCategory)[keyof typeof IngredientCategory]
-
-
-export const CookingAction = {
-  COLLECT: 'COLLECT',
-  PREPARE: 'PREPARE',
-  ADD_INGREDIENTS: 'ADD_INGREDIENTS',
-  WASH: 'WASH',
-  PEEL: 'PEEL',
-  CHOP: 'CHOP',
-  MIX: 'MIX',
-  STIR: 'STIR',
-  KNEAD: 'KNEAD',
-  SHAPE: 'SHAPE',
-  COOK: 'COOK',
-  BOIL: 'BOIL',
-  FRY: 'FRY',
-  BAKE: 'BAKE',
-  ROAST: 'ROAST',
-  SERVE: 'SERVE'
-} as const
-
-export type CookingAction = (typeof CookingAction)[keyof typeof CookingAction]
+// This file is empty because there are no enums in the schema.
+export {}

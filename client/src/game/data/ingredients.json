@@ -1,0 +1,50 @@
+[
+  {
+    "id": "flour",
+    "name": "Flour",
+    "category": "DRY_GOODS",
+    "assetKey": "flour"
+  },
+  {
+    "id": "egg",
+    "name": "Egg",
+    "category": "PROTEIN",
+    "assetKey": "egg"
+  },
+  {
+    "id": "butter",
+    "name": "Butter",
+    "category": "DAIRY",
+    "assetKey": "butter"
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "category": "DAIRY",
+    "assetKey": "milk"
+  },
+  {
+    "id": "mixed_veggies",
+    "name": "Mixed veggies",
+    "category": "VEGETABLE",
+    "assetKey": "mixed_veggies"
+  },
+  {
+    "id": "water",
+    "name": "Water",
+    "category": "LIQUID",
+    "assetKey": "water"
+  },
+  {
+    "id": "chicken",
+    "name": "Chicken",
+    "category": "PROTEIN",
+    "assetKey": "chicken"
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "category": "VEGETABLE",
+    "assetKey": "potato"
+  }
+]

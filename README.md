@@ -13,21 +13,22 @@ npm ci
 npm install-scripts ls
 ```
 
-If npm lists the two Prisma packages and you want to allow their install
-scripts, approve them and check the list again.
+If npm lists Prisma or better-sqlite3 install scripts as unapproved, approve
+them and check the list again. better-sqlite3 needs its native driver installed.
 
 ```sh
-npm install-scripts approve prisma '@prisma/engines'
+npm install-scripts approve prisma '@prisma/engines' better-sqlite3
 npm install-scripts ls
 ```
 
-Approval records the installed versions in the root `package.json`. It is
-optional for running the game and validating the starter schema. If you want
-the approved scripts to run on the current installation, run `npm ci` again.
+Approval records the installed versions in the root `package.json`. To run
+newly approved scripts on the current installation, run `npm ci` again.
 
-Start the development servers.
+Prepare the local SQLite player database, then start the development servers.
 
 ```sh
+npm run prisma:generate
+npm run db:migrate
 npm run dev
 ```
 
@@ -42,13 +43,35 @@ server listens at http://127.0.0.1:3001 by default. Vite forwards requests under
 | `npm run build`           | Builds the client into `client/dist`.                             |
 | `npm run preview`         | Serves the built client locally.                                  |
 | `npm start`               | Starts the Express API.                                           |
-| `npm run prisma:validate` | Validates the PostgreSQL schema without connecting to a database. |
+| `npm run prisma:validate` | Validates the active SQLite player schema.                        |
+| `npm run prisma:generate` | Generates Prisma Client for the player models.                    |
+| `npm run db:migrate`      | Applies committed SQLite player migrations.                      |
 
 The default settings work without a local environment file. To change the
 API port, copy `.env.example` to `.env`, edit `PORT`, and restart both
-development servers. Keep `DATABASE_URL` empty until PostgreSQL is configured.
+development servers. `DATABASE_URL=file:./prisma/player.db` stores player data
+locally. Paths are resolved from the project root regardless of the server's
+working directory. SQLite runs through the installed driver; no database service
+or separate SQLite installation is required.
 
 Phaser scenes live in `client/src/game/scenes`, and assets can go under
 `client/public/assets`. API routes live in `server/src/routes`.
 `shared/types` holds JavaScript modules with JSDoc types where useful.
-Prisma has a schema and a migrations directory ready for future models.
+The active Prisma schema is `prisma/player.prisma`, with SQLite migrations in
+`prisma/player-migrations`. Commit those files, but not the live `player.db` file.
+
+Game data lives in `client/src/game/data`:
+
+- `recipes.json` contains recipes, ingredient quantities, and ordered steps.
+- `ingredients.json` contains ingredient definitions.
+- `stations.json` contains station definitions.
+
+Player CRUD routes are mounted at `/api/players`, recipe attempt CRUD routes at
+`/api/recipe-attempts`, and recipe progress CRUD routes at
+`/api/player-recipe-progress`. Players and attempts use `/:id` for GET, PATCH,
+and DELETE. Progress uses `/:playerId/:recipeId`, for example
+`/api/player-recipe-progress/1/elf_potato_pancakes`, because its primary key
+contains both values. Progress PATCH updates `unlockedAt`; its key stays fixed.
+These controllers currently use the same basic validation and error handling as
+the player controller. JSON recipe validation and server-calculated scoring are
+not implemented by these CRUD endpoints yet.

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "oven",
+    "name": "Oven",
+    "description": "Oven",
+    "actionType": "BAKE",
+    "assetKey": "oven"
+  },
+  {
+    "id": "stove",
+    "name": "Stove",
+    "description": "Stove",
+    "actionType": "COOK",
+    "assetKey": "stove"
+  },
+  {
+    "id": "cutting_board",
+    "name": "Cutting Board",
+    "description": "Cutting Board",
+    "actionType": "CHOP",
+    "assetKey": "cutting_board"
+  }
+]

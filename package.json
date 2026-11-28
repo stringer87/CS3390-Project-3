@@ -9,7 +9,9 @@
     "build": "npm run build --workspace=@cs3390/client",
     "preview": "npm run preview --workspace=@cs3390/client",
     "start": "npm run start --workspace=@cs3390/server",
-    "prisma:validate": "prisma validate --config prisma.config.js"
+    "prisma:validate": "prisma validate --config prisma.config.js",
+    "prisma:generate": "prisma generate --config prisma.config.js",
+    "db:migrate": "prisma migrate deploy --config prisma.config.js"
   },
   "repository": {
     "type": "git",
@@ -38,6 +40,7 @@
   },
   "allowScripts": {
     "prisma@7.10.1": true,
-    "@prisma/engines@7.10.1": true
+    "@prisma/engines@7.10.1": true,
+    "better-sqlite3@12.11.1": true
   }
 }

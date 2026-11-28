@@ -24,13 +24,21 @@ npm install-scripts ls
 Approval records the installed versions in the root `package.json`. To run
 newly approved scripts on the current installation, run `npm ci` again.
 
-Prepare the local SQLite player database, then start the development servers.
+Prepare the database, then launch the game and API servers together:
 
 ```sh
-npm run prisma:generate
-npm run db:migrate
+npm run db:setup
 npm run dev
 ```
+
+`npm run db:setup` generates Prisma Client and applies the SQLite migrations,
+creating the database if needed. It does not add sample data or reset existing
+records. The database defaults to `prisma/player.db`; `.env` can override
+`DATABASE_URL`.
+
+`npm run dev` starts both the Vite game server and the Express API server.
+SQLite runs inside the API process, so no separate database server is needed.
+Press Ctrl+C to stop both servers.
 
 Open http://localhost:5173 and click the plate in the Phaser scene. The API
 server listens at http://127.0.0.1:3001 by default. Vite forwards requests under
@@ -38,6 +46,7 @@ server listens at http://127.0.0.1:3001 by default. Vite forwards requests under
 
 | Command                   | What it does                                                      |
 | ------------------------- | ----------------------------------------------------------------- |
+| `npm run dev`             | Starts both the Vite game server and Express API server.          |
 | `npm run dev:client`      | Starts the Vite development server.                               |
 | `npm run dev:server`      | Starts Express and watches server files.                          |
 | `npm run build`           | Builds the client into `client/dist`.                             |
@@ -46,6 +55,7 @@ server listens at http://127.0.0.1:3001 by default. Vite forwards requests under
 | `npm run prisma:validate` | Validates the active SQLite player schema.                        |
 | `npm run prisma:generate` | Generates Prisma Client for the player models.                    |
 | `npm run db:migrate`      | Applies committed SQLite player migrations.                      |
+| `npm run db:setup`        | Generates Prisma Client and applies database migrations.          |
 
 The default settings work without a local environment file. To change the
 API port, copy `.env.example` to `.env`, edit `PORT`, and restart both

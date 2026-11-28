@@ -1,7 +1,7 @@
 import express from "express";
-import recipeController from "./routes/recipeController.js";
-import ingredientController from "./routes/ingredientController.js";
-import stationController from "./routes/stationController.js";
+import playerController from "./routes/playerController.js";
+import recipeAttemptController from "./routes/recipeAttemptController.js";
+import playerRecipeProgressController from "./routes/playerRecipeProgressController.js";
 
 const app = express();
 const host = "127.0.0.1";
@@ -9,9 +9,9 @@ const port = Number(process.env.PORT || 3001);
 
 app.use(express.json());
 
-app.use("/api/recipes", recipeController);
-app.use("/api/ingredients", ingredientController);
-app.use("/api/stations", stationController);
+app.use("/api/players", playerController);
+app.use("/api/recipe-attempts", recipeAttemptController);
+app.use("/api/player-recipe-progress", playerRecipeProgressController);
 
 app.use((req, res) => {
   res.status(404).json({

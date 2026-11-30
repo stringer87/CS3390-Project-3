@@ -1,6 +1,7 @@
 
 
 node_modules/
+/generated/
 dist/
 .env
 .env.*
@@ -9,3 +10,4 @@ dist/
 *.db-journal
 *.db-wal
 *.db-shm
+

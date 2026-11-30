@@ -67,7 +67,7 @@ or separate SQLite installation is required.
 Phaser scenes live in `client/src/game/scenes`, and assets can go under
 `client/public/assets`. API routes live in `server/src/routes`.
 `shared/types` holds JavaScript modules with JSDoc types where useful.
-The active Prisma schema is `prisma/player.prisma`, with SQLite migrations in
+The active Prisma schema is `prisma/schema.prisma`, with SQLite migrations in
 `prisma/player-migrations`. Commit those files, but not the live `player.db` file.
 
 Game data lives in `client/src/game/data`:

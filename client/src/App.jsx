@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import GameCanvas from './components/GameCanvas.jsx';
-import StartMenu from './startMenu.jsx';
+import { useState } from "react";
+import GameCanvas from "./components/GameCanvas.jsx";
+import StartMenu from "./startMenu.jsx";
 
 export default function App() {
   const [started, setStarted] = useState(false);

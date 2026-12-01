@@ -1,0 +1,88 @@
+.settings-page,
+.settings-page * {
+  box-sizing: border-box;
+}
+
+.settings-page {
+  width: min(640px, calc(100% - 2rem));
+  min-height: auto;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border: 1px solid #547362;
+  border-radius: 12px;
+  background: #17372b;
+}
+
+.settings-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.settings-page h1 {
+  margin: 0;
+}
+
+.settings-page form,
+.settings-page fieldset {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.settings-page fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #547362;
+  border-radius: 8px;
+}
+
+.settings-page legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+}
+
+.settings-page input[type="text"],
+.settings-page select,
+.settings-page button {
+  padding: 0.65rem;
+  border: 1px solid #547362;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.settings-page input[type="text"],
+.settings-page select {
+  width: 100%;
+  color: #27201a;
+  background: #fffaf0;
+}
+
+.settings-page input[type="range"] {
+  width: 100%;
+  accent-color: #ffd677;
+}
+
+.settings-page__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.settings-page button {
+  color: #fffaf0;
+  background: #9f2d2e;
+  cursor: pointer;
+}
+
+.settings-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settings-page :focus-visible {
+  outline: 2px solid #ffd677;
+  outline-offset: 3px;
+}

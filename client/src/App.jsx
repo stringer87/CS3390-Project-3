@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import GameCanvas from "./components/GameCanvas.jsx";
 import StartMenu from "./startMenu.jsx";
 import SettingsPage from "./settings.jsx";
+import LeaderBoard from "./leaderBoard.jsx";
 
 const defaultSettings = {
   characterKey: "human_chef",
@@ -13,6 +14,7 @@ const defaultSettings = {
 export default function App() {
   const [started, setStarted] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [LeaderboardOpen, setLeaderBoardOpen] = useState(false);
   const [player, setPlayer] = useState(null);
   const [settings, setSettings] = useState(() => {
     try {
@@ -77,11 +79,16 @@ export default function App() {
     );
   }
 
+  if (LeaderboardOpen) {
+    return <LeaderBoard onBack={() => setLeaderBoardOpen(false)} />;
+  }
+
   if (!started) {
     return (
       <StartMenu
         playerName={player?.displayName ?? "Chef"}
         onStart={() => setStarted(true)}
+        onLeaderboard={() => setLeaderBoardOpen(true)}
         onSettings={() => setSettingsOpen(true)}
         backgroundUrl="/assets/images/cozy_christmas_kitchen.png"
       />

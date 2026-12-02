@@ -3,10 +3,34 @@ import GameCanvas from "./components/GameCanvas.jsx";
 import StartMenu from "./startMenu.jsx";
 import SettingsPage from "./settings.jsx";
 
+const defaultSettings = {
+  characterKey: "human_chef",
+  musicVolume: 70,
+  soundVolume: 70,
+  muted: false,
+};
+
 export default function App() {
   const [started, setStarted] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [player, setPlayer] = useState(null);
+  const [settings, setSettings] = useState(() => {
+    try {
+      const saved = localStorage.getItem("gameSettings");
+
+      return saved
+        ? { ...defaultSettings, ...JSON.parse(saved) }
+        : defaultSettings;
+    } catch {
+      return defaultSettings;
+    }
+  });
+
+  function savedGameSettings(updatedSettings) {
+    setSettings(updatedSettings);
+
+    localStorage.setItem("gameSettings", JSON.stringify(updatedSettings));
+  }
 
   useEffect(() => {
     async function loadSavedPlayer() {
@@ -41,6 +65,8 @@ export default function App() {
   if (settingsOpen) {
     return (
       <SettingsPage
+        settings={settings}
+        onSaveSettings={savedGameSettings}
         onBack={() => setSettingsOpen(false)}
         onSave={(savedPlayer) => {
           localStorage.setItem("playerId", String(savedPlayer.id));

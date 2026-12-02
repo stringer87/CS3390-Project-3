@@ -1,14 +1,22 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./settings.css";
-import { getPlayer, createUser, checkUserName } from "./dbHelper/playerUtils";
+import { createUser, checkUserName } from "./dbHelper/playerUtils";
 
-export default function SettingsPage({ onBack, onSave }) {
+export default function SettingsPage({
+  onBack,
+  onSave,
+  settings,
+  onSaveSettings,
+}) {
   const [username, setUsername] = useState("");
+  const [formSettings, setFormSettings] = useState(settings);
+
   async function handleSaveSettings(name) {
     const trimmedName = name.trim();
 
     if (!trimmedName) {
-      alert("Username can't be blank or contain only spaces");
+      onSaveSettings(formSettings);
+      onBack();
       return;
     }
 
@@ -16,11 +24,13 @@ export default function SettingsPage({ onBack, onSave }) {
       const checkedUser = await checkUserName(trimmedName);
 
       if (checkedUser) {
+        onSaveSettings(formSettings);
         onSave(checkedUser);
         return;
       }
 
       const savedPlayer = await createUser(trimmedName);
+      onSaveSettings(formSettings);
       onSave(savedPlayer);
     } catch (error) {
       alert(error.message);
@@ -55,7 +65,17 @@ export default function SettingsPage({ onBack, onSave }) {
           />
 
           <label htmlFor="player-model">Player model</label>
-          <select id="player-model" name="characterKey" defaultValue="">
+          <select
+            id="player-model"
+            name="characterKey"
+            value={formSettings.characterKey}
+            onChange={(event) =>
+              setFormSettings({
+                ...formSettings,
+                characterKey: event.target.value,
+              })
+            }
+          >
             <option value="" disabled>
               Choose a player model
             </option>
@@ -75,7 +95,13 @@ export default function SettingsPage({ onBack, onSave }) {
             type="range"
             min="0"
             max="100"
-            defaultValue="70"
+            value={formSettings.musicVolume}
+            onChange={(event) =>
+              setFormSettings({
+                ...formSettings,
+                musicVolume: Number(event.target.value),
+              })
+            }
           />
 
           <label htmlFor="sound-volume">Sound effects volume</label>
@@ -85,11 +111,27 @@ export default function SettingsPage({ onBack, onSave }) {
             type="range"
             min="0"
             max="100"
-            defaultValue="70"
+            value={formSettings.soundVolume}
+            onChange={(event) =>
+              setFormSettings({
+                ...formSettings,
+                soundVolume: Number(event.target.value),
+              })
+            }
           />
 
           <label className="settings-page__checkbox">
-            <input name="muted" type="checkbox" />
+            <input
+              name="muted"
+              type="checkbox"
+              checked={formSettings.muted}
+              onChange={(event) =>
+                setFormSettings({
+                  ...formSettings,
+                  muted: event.target.checked,
+                })
+              }
+            />
             Mute all sounds
           </label>
         </fieldset>

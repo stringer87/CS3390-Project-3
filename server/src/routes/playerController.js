@@ -37,6 +37,22 @@ async function getPlayerById(req, res) {
   res.json(player);
 }
 
+async function getPlayerByName(req, res) {
+  const username = req.params.username;
+
+  const player = await db.player.findUnique({
+    where: { username },
+  });
+
+  if (!player) {
+    return res.status(404).json({
+      error: `Player: ${username} not found`,
+    });
+  }
+
+  res.json(player);
+}
+
 async function addPlayer(req, res) {
   const { username, displayName } = req.body ?? {};
 
@@ -118,6 +134,7 @@ async function deletePlayer(req, res) {
 
 router.get("/", getPlayers);
 router.get("/:id", getPlayerById);
+router.get("/username/:username", getPlayerByName);
 router.post("/", addPlayer);
 router.patch("/:id", updatePlayer);
 router.delete("/:id", deletePlayer);

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import FridgeGame from '../minigames/FridgeGame.js';
 import ChopGame from '../minigames/ChopGame.js';
 import MixGame from '../minigames/MixGame.js';
+import OvenGame from '../minigames/OvenGame.js';
 import recipes from '../data/recipes.json';
 
 const TEST_RECIPES = ['sugar_cookies', 'chicken_pot_pie', 'roasted_winter_veggies', 'salad', 'elf_potato_pancakes'];
@@ -28,6 +29,11 @@ export default class MiniGameTestScene extends Phaser.Scene {
     this.load.image('food-chicken', 'assets/images/FOOD/Ingredients/Chicken.png');
     this.load.image('food-mixed_veggies', 'assets/images/FOOD/Ingredients/Mixed Veggies.png');
     this.load.image('food-water', 'assets/images/FOOD/Ingredients/Water.png');
+    this.load.spritesheet('oven-closed', 'assets/images/MINIGAMES/oven-off-on-solid-black-window-sprite-sheet.png', { frameWidth: 320, frameHeight: 256 });    this.load.image('oven-mitt', 'assets/images/MINIGAMES/christmas-oven-mitt.png');
+    this.load.spritesheet('bake-sugar_cookies', 'assets/images/MINIGAMES/sugar-cookies-raw-to-burnt.png', { frameWidth: 192, frameHeight: 128 });
+    this.load.spritesheet('bake-chicken_pot_pie', 'assets/images/MINIGAMES/chicken-pot-pie-baking-sprite-sheet.png', { frameWidth: 192, frameHeight: 128 });
+    this.load.spritesheet('bake-roasted_winter_veggies', 'assets/images/MINIGAMES/roasted-winter-veggies-baking-sprite-sheet.png', { frameWidth: 192, frameHeight: 128 });
+    this.load.spritesheet('oven-switch', 'assets/images/MINIGAMES/oven-matched-light-switch-sprite-sheet.png', { frameWidth: 64, frameHeight: 96 });
   }
 
   create() {
@@ -48,6 +54,7 @@ export default class MiniGameTestScene extends Phaser.Scene {
       if (key === 'f') this.openGame(FridgeGame);
       if (key === 'c') this.openGame(ChopGame);
       if (key === 'm') this.openGame(MixGame);
+      if (key === 'o') this.openGame(OvenGame);
     });
   }
 
@@ -72,7 +79,7 @@ export default class MiniGameTestScene extends Phaser.Scene {
     this.info.setText(
       'Recipe: ' + TEST_RECIPES[this.recipeIndex] + '\n' +
       '1-5 = pick recipe\n' +
-      'F = fridge   C = chop   M = mix',
+      'F = fridge   C = chop   M = mix   O = oven' ,
     );
   }
 }

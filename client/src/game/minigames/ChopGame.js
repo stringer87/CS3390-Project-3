@@ -7,13 +7,9 @@ const VEGGIES_BY_RECIPE = {
     elf_potato_pancakes: ['potato'],
 };
 
-const VEGGIE_LOOKS = {
-    carrot: { color: 0xf08a30, width: 260, height: 40, cuts: 5 }, // TODO (art): Remove color once images are added.
-    potato: { color: 0xd9b070, width: 180, height: 70, cuts: 4 }, // TODO (art): Remove color once images are added.
-    celery: { color: 0x9ccc5a, width: 280, height: 26, cuts: 6 }, // TODO (art): Remove color once images are added.
-    lettuce: { color: 0x6fbf4a, width: 200, height: 90, cuts: 4 }, // TODO (art): Remove color once images are added.
-};
+const CUTS_PER_VEGGIE = { carrot: 5, celery: 6, lettuce: 4, potato: 4 };
 
+const VEGGIE_SIZE = 1.1;
 const CLEAN_CUT_DISTANCE = 10;
 const MAX_CUT_DISTANCE = 40;
 
@@ -22,8 +18,10 @@ export default class ChopGame extends MiniGame {
         this.centerX = screenWidth / 2;
         this.centerY = screenHeight / 2;
         this.veggieList = VEGGIES_BY_RECIPE[this.recipe.id] || ['carrot'];
-        this.veggieIndex = 0;
+        this.veggieNumber = 0;
         this.swipeStartedAbove = false;
+        this.isPaused = false;
+        this.slices = [];
 
         this.title = this.scene.add.text(this.centerX, screenHeight * 0.25, '', {
             fontSize: '20px',
@@ -31,54 +29,100 @@ export default class ChopGame extends MiniGame {
         });
         this.title.setOrigin(0.5);
 
-        const board = this.scene.add.rectangle(this.centerX, this.centerY, 420, 160, 0xc8925a); // TODO (art): Replace with the cutting board image.
-        board.setStrokeStyle(4, 0x3e2418); // TODO (art): Remove this line.
+        const board = this.scene.add.image(this.centerX + 50, this.centerY, 'chop-board');
+        board.setDisplaySize(620, 310);
+        board.setTint(0xd8b090);
 
-        this.lineDrawer = this.scene.add.graphics();
-        this.container.add([this.title, board, this.lineDrawer]);
+        this.dottedLines = this.scene.add.graphics();
 
-        this.loadVeggie();
+        this.knife = this.scene.add.image(this.centerX + 200, this.centerY - 120, 'knife');
+        this.knife.setOrigin(0.05, 0.95);
+        this.knife.setScale(1.5);
+
+        this.container.add([this.title, board, this.dottedLines, this.knife]);
+
+        this.showNextVeggie();
     }
 
-    loadVeggie() {
-        const veggieName = this.veggieList[this.veggieIndex];
-        const look = VEGGIE_LOOKS[veggieName];
+    showNextVeggie() {
+        this.veggieName = this.veggieList[this.veggieNumber];
+        this.pictureName = 'veg-' + this.veggieName;
 
-        if (this.veggie) {
-            this.veggie.destroy();
-        }
+        const picture = this.scene.textures.get(this.pictureName).getSourceImage();
+        this.pictureWidth = picture.width;
+        this.pictureHeight = picture.height;
 
-        this.veggie = this.scene.add.rectangle(this.centerX, this.centerY, look.width, look.height, look.color); // TODO (art): Replace with the vegetable image.
-        this.veggie.setStrokeStyle(3, 0x3e2418); // TODO (art): Remove this line.
-        this.container.add(this.veggie);
-        this.container.bringToTop(this.lineDrawer);
-
-        this.cutTop = this.centerY - look.height / 2 - 15;
-        this.cutBottom = this.centerY + look.height / 2 + 15;
+        const veggieWidth = this.pictureWidth * VEGGIE_SIZE;
+        const veggieHeight = this.pictureHeight * VEGGIE_SIZE;
+        this.veggieLeft = this.centerX - veggieWidth / 2;
+        this.veggieRight = this.centerX + veggieWidth / 2;
+        this.cutTop = this.centerY - veggieHeight / 2 - 15;
+        this.cutBottom = this.centerY + veggieHeight / 2 + 15;
 
         this.cutLines = [];
-        const veggieLeft = this.centerX - look.width / 2;
-        const spaceBetweenCuts = look.width / (look.cuts + 1);
-        for (let i = 1; i <= look.cuts; i++) {
-            this.cutLines.push({ x: veggieLeft + spaceBetweenCuts * i, isCut: false });
+        const numberOfCuts = CUTS_PER_VEGGIE[this.veggieName];
+        const gap = veggieWidth / (numberOfCuts + 1);
+        for (let i = 1; i <= numberOfCuts; i++) {
+            this.cutLines.push({ x: this.veggieLeft + gap * i, isCut: false });
         }
 
-        this.title.setText('Swipe down to chop the ' + veggieName);
-        this.drawLines();
+        this.title.setText('Swipe down to chop the ' + this.veggieName);
+        this.drawSlices();
+        this.drawDottedLines();
     }
 
-    drawLines() {
-        this.lineDrawer.clear();
+    drawSlices() {
+        for (const slice of this.slices) {
+            slice.destroy();
+        }
+        this.slices = [];
+
+        const edges = [this.veggieLeft];
+        for (const line of this.cutLines) {
+            if (line.isCut) edges.push(line.x);
+        }
+        edges.push(this.veggieRight);
+        edges.sort((a, b) => a - b);
+
+        const numberOfSlices = edges.length - 1;
+
+        for (let i = 0; i < numberOfSlices; i++) {
+            const sliceStart = (edges[i] - this.veggieLeft) / VEGGIE_SIZE;
+            const sliceWidth = (edges[i + 1] - edges[i]) / VEGGIE_SIZE;
+            const pushApart = (i - (numberOfSlices - 1) / 2) * 6;
+
+
+            const shadow = this.scene.add.ellipse(
+                this.centerX + pushApart,
+                this.centerY + (this.pictureHeight * VEGGIE_SIZE) / 2,
+                sliceWidth * VEGGIE_SIZE,
+                8,
+                0x000000,
+                0.3,
+            );
+            this.container.add(shadow);
+            this.slices.push(shadow);
+
+            const slice = this.scene.add.image(this.centerX + pushApart, this.centerY, this.pictureName);
+            slice.setScale(VEGGIE_SIZE);
+            slice.setCrop(sliceStart, 0, sliceWidth, this.pictureHeight);
+
+            this.container.add(slice);
+            this.slices.push(slice);
+        }
+
+        this.container.bringToTop(this.dottedLines);
+        this.container.bringToTop(this.knife);
+    }
+
+    drawDottedLines() {
+        this.dottedLines.clear();
+        this.dottedLines.lineStyle(2, 0xffffff, 0.8);
 
         for (const line of this.cutLines) {
-            if (line.isCut) {
-                this.lineDrawer.lineStyle(3, 0x3e2418, 1);
-                this.lineDrawer.lineBetween(line.x, this.cutTop + 10, line.x, this.cutBottom - 10);
-            } else {
-                this.lineDrawer.lineStyle(2, 0xffffff, 0.8);
-                for (let y = this.cutTop; y < this.cutBottom; y += 8) {
-                    this.lineDrawer.lineBetween(line.x, y, line.x, y + 4);
-                }
+            if (line.isCut) continue;
+            for (let y = this.cutTop; y < this.cutBottom; y += 8) {
+                this.dottedLines.lineBetween(line.x, y, line.x, y + 4);
             }
         }
     }
@@ -88,6 +132,9 @@ export default class ChopGame extends MiniGame {
     }
 
     onMove(pointer) {
+        this.knife.setPosition(pointer.x, pointer.y);
+
+        if (this.isPaused) return;
         if (!pointer.isDown) return;
 
         if (pointer.y < this.cutTop) {
@@ -95,9 +142,9 @@ export default class ChopGame extends MiniGame {
             return;
         }
 
-        const swipedThroughVeggie = this.swipeStartedAbove && pointer.y > this.cutBottom;
-        if (swipedThroughVeggie) {
-            this.tryCut(pointer.x);
+        const swipedAllTheWay = this.swipeStartedAbove && pointer.y > this.cutBottom;
+        if (swipedAllTheWay) {
+            this.tryToCut(pointer.x);
             this.swipeStartedAbove = false;
         }
     }
@@ -106,7 +153,7 @@ export default class ChopGame extends MiniGame {
         this.swipeStartedAbove = false;
     }
 
-    tryCut(swipeX) {
+    tryToCut(swipeX) {
         const line = this.findClosestLine(swipeX);
         if (line === null) return;
 
@@ -121,12 +168,24 @@ export default class ChopGame extends MiniGame {
             this.addPoints(10);
         }
 
-        this.scene.cameras.main.shake(80, 0.003);
-        this.drawLines();
+        this.playChop();
+        this.drawSlices();
+        this.drawDottedLines();
 
-        if (this.allLinesCut()) {
-            this.nextVeggie();
+        if (this.isVeggieDone()) {
+            this.isPaused = true;
+            this.scene.time.delayedCall(1000, () => this.goToNextVeggie());
         }
+    }
+
+    playChop() {
+        this.scene.tweens.add({
+            targets: this.knife,
+            angle: -25,
+            duration: 60,
+            yoyo: true,
+        });
+        this.scene.cameras.main.shake(80, 0.003);
     }
 
     findClosestLine(swipeX) {
@@ -146,20 +205,21 @@ export default class ChopGame extends MiniGame {
         return closestLine;
     }
 
-    allLinesCut() {
+    isVeggieDone() {
         for (const line of this.cutLines) {
             if (!line.isCut) return false;
         }
         return true;
     }
 
-    nextVeggie() {
-        this.veggieIndex++;
+    goToNextVeggie() {
+        this.veggieNumber++;
 
-        if (this.veggieIndex >= this.veggieList.length) {
+        if (this.veggieNumber >= this.veggieList.length) {
             this.finish();
         } else {
-            this.loadVeggie();
+            this.isPaused = false;
+            this.showNextVeggie();
         }
     }
 }

@@ -15,6 +15,15 @@ export default class MiniGameTestScene extends Phaser.Scene {
     this.load.spritesheet('bowl-mix', 'assets/images/MINIGAMES/bowl_mix_sheet.png', { frameWidth: 128, frameHeight: 128 });
     this.load.spritesheet('salad-mix', 'assets/images/MINIGAMES/salad_mix_sheet.png', { frameWidth: 128, frameHeight: 128 });
     this.load.image('wooden-spoon', 'assets/images/MINIGAMES/wooden_spoon.png');
+    this.load.spritesheet('bowl-mix', 'assets/images/MINIGAMES/bowl_mix_sheet.png', { frameWidth: 128, frameHeight: 128 });
+    this.load.spritesheet('salad-mix', 'assets/images/MINIGAMES/salad_mix_sheet.png', { frameWidth: 128, frameHeight: 128 });
+    this.load.image('wooden-spoon', 'assets/images/MINIGAMES/wooden_spoon.png');
+    this.load.image('veg-carrot', 'assets/images/MINIGAMES/whole-carrot.png');
+    this.load.image('veg-celery', 'assets/images/MINIGAMES/celery-stalk.png');
+    this.load.image('veg-lettuce', 'assets/images/MINIGAMES/whole-lettuce.png');
+    this.load.image('veg-potato', 'assets/images/MINIGAMES/whole-potato.png');
+    this.load.image('knife', 'assets/images/MINIGAMES/chopping-chefs-knife.png');
+    this.load.image('chop-board', 'assets/images/STATIONS/cooking_board.png');
   }
 
   create() {

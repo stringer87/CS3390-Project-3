@@ -1,0 +1,65 @@
+import Phaser from 'phaser';
+import FridgeGame from '../minigames/FridgeGame.js';
+import ChopGame from '../minigames/ChopGame.js';
+import MixGame from '../minigames/MixGame.js';
+import recipes from '../data/recipes.json';
+
+const TEST_RECIPES = ['sugar_cookies', 'chicken_pot_pie', 'roasted_winter_veggies', 'salad', 'elf_potato_pancakes'];
+
+export default class MiniGameTestScene extends Phaser.Scene {
+  constructor() {
+    super('minigame-test');
+  }
+
+  preload() {
+    this.load.spritesheet('bowl-mix', 'assets/images/MINIGAMES/bowl_mix_sheet.png', { frameWidth: 128, frameHeight: 128 });
+    this.load.spritesheet('salad-mix', 'assets/images/MINIGAMES/salad_mix_sheet.png', { frameWidth: 128, frameHeight: 128 });
+    this.load.image('wooden-spoon', 'assets/images/MINIGAMES/wooden_spoon.png');
+  }
+
+  create() {
+    this.recipeIndex = 0;
+    this.miniGame = null;
+
+    this.info = this.add.text(20, 20, '', { fontSize: '18px', color: '#ffffff' });
+    this.showInfo();
+
+    this.input.keyboard.on('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      if (this.miniGame) return;
+
+      if (event.key >= '1' && event.key <= '5') {
+        this.recipeIndex = Number(event.key) - 1;
+        this.showInfo();
+      }
+      if (key === 'f') this.openGame(FridgeGame);
+      if (key === 'c') this.openGame(ChopGame);
+      if (key === 'm') this.openGame(MixGame);
+    });
+  }
+
+  update(time, delta) {
+    if (this.miniGame) this.miniGame.update(time, delta);
+  }
+
+  getRecipe() {
+    return recipes.find((r) => r.id === TEST_RECIPES[this.recipeIndex]);
+  }
+
+  openGame(Game) {
+    this.miniGame = new Game(this, this.getRecipe(), (points) => {
+      console.log('Points:', points);
+      this.info.setText(this.info.text + '\nLast score: ' + points);
+      this.miniGame = null;
+    });
+    this.miniGame.start();
+  }
+
+  showInfo() {
+    this.info.setText(
+      'Recipe: ' + TEST_RECIPES[this.recipeIndex] + '\n' +
+      '1-5 = pick recipe\n' +
+      'F = fridge   C = chop   M = mix',
+    );
+  }
+}

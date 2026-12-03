@@ -161,20 +161,32 @@ export default class StarterScene extends Phaser.Scene {
     );
   }
 
-// makes the light twinkles
-// TODO: make this twinkle after an amount of points added
+  // makes the light twinkles
+  // TODO: make this twinkle after an amount of points added
   twinkleLights() {
-  this.tweens.killTweensOf(this.bulbGlows);
-  this.bulbGlows.forEach(glow => glow.setAlpha(0));
+    this.tweens.killTweensOf(this.bulbGlows);
+    this.bulbGlows.forEach(glow => glow.setAlpha(0));
 
-  this.tweens.add({
-    targets: this.bulbGlows,
-    alpha: 0.85,
-    duration: 150,
-    delay: this.tweens.stagger(25),
-    yoyo: true,
-  });
-}
+    this.tweens.add({
+      targets: this.bulbGlows,
+      alpha: 0.85,
+      duration: 150,
+      delay: this.tweens.stagger(25),
+      yoyo: true,
+    });
+  }
+
+  resetRecipePoints(recipeTarget) {
+    this.recipePoints = 0;
+    this.recipeTarget = recipeTarget;
+  }
+
+  addRecipePoints(stationPoints) {
+    const previousPoints = this.recipePoints;
+    this.recipePoints += stationPoints;
+
+    this.twinkleLights(previousPoints, this.recipePoints, this.recipeTarget);
+  }
 
   update() {
     const horizontal = Number(this.arrows.right.isDown || this.wasd.right.isDown)

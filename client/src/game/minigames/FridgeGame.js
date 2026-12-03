@@ -1,6 +1,6 @@
 import MiniGame from './MiniGame.js';
 
-const FRIDGE_ITEMS = ['egg', 'milk', 'butter', 'chicken', 'mixed_veggies', 'water'];
+const FRIDGE_ITEMS = ['egg', 'milk', 'butter', 'chicken', 'mixed_veggies', 'potato'];
 
 export default class FridgeGame extends MiniGame {
     build(screenWidth, screenHeight) {

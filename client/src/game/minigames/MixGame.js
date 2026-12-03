@@ -1,7 +1,11 @@
 import MiniGame from './MiniGame.js';
 
-const CIRCLES_NEEDED = 12;
+const CIRCLES_NEEDED = 10;
 const FULL_CIRCLE = Math.PI * 2;
+const BOWL_BY_RECIPE = {
+    salad: 'salad-mix',
+    winter_potato_soup: 'soup-mix',
+};
 
 export default class MixGame extends MiniGame {
     build(screenWidth, screenHeight) {
@@ -18,10 +22,10 @@ export default class MixGame extends MiniGame {
         });
         title.setOrigin(0.5);
 
-        this.isSalad = this.recipe.id === 'salad';
-        const bowlName = this.isSalad ? 'salad-mix' : 'bowl-mix';
+        const bowlName = BOWL_BY_RECIPE[this.recipe.id] || 'bowl-mix';
         this.bowl = this.scene.add.sprite(this.centerX, this.centerY, bowlName, 0);
-        this.bowl.setScale(2);
+        this.isSoup = this.recipe.id === 'winter_potato_soup';
+        this.bowl.setScale(this.isSoup ? 2 : 2);
 
         this.spoon = this.scene.add.image(this.centerX + 120, this.centerY - 60, 'wooden-spoon');
         this.spoon.setOrigin(0.25, 0.85);
@@ -85,9 +89,31 @@ export default class MixGame extends MiniGame {
         const speedBonus = Math.max(0, 150 - Math.floor(this.secondsPassed * 10));
         this.addPoints(100 + speedBonus);
 
-       this.sparkle();
+        if (this.isSoup) {
+            this.playSoupEnding();
+            return;
+        }
 
+        this.sparkle();
         this.scene.time.delayedCall(2000, () => this.finish());
+    }
+
+    playSoupEnding() {
+        this.spoon.setVisible(false);
+
+        if (!this.scene.anims.exists('soup-ending')) {
+            this.scene.anims.create({
+                key: 'soup-ending',
+                frames: this.scene.anims.generateFrameNumbers('soup-mix', { start: 4, end: 17 }),
+                frameRate: 6,
+                repeat: 0,
+            });
+        }
+
+        this.bowl.play('soup-ending');
+        this.bowl.once('animationcomplete', () => {
+            this.scene.time.delayedCall(1000, () => this.finish());
+        });
     }
 
     sparkle() {

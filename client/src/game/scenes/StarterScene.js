@@ -4,6 +4,8 @@ const STATION_HIGHLIGHTS = [
   { key: 'fridge-door', bounds: [115, 335, 100, 80] },
   { key: 'oven-door', bounds: [890, 364, 156, 70] },
   { key: 'stove-pot', bounds: [888, 286, 86, 32] },
+  { key: 'mixing-bowl', bounds: [754, 484, 110, 91] },
+  { key: 'cutting-board', bounds: [598, 296, 126, 69] },
   { key: 'snow-globe', bounds: [205, 139, 71, 24] },
   { key: 'upper-pantry-jar', bounds: [356, 134, 56, 23] },
   { key: 'lower-pantry-jar', bounds: [357, 217, 55, 22] },
@@ -13,6 +15,7 @@ const STATION_HIGHLIGHTS = [
 
 const STATION_REFERENCE_SIZE = { width: 1366, height: 838 };
 const MOVEMENT_REFERENCE_SIZE = { width: 800, height: 450 };
+const IDLE_FRAMES = { down: 0, up: 4, left: 8, right: 12 };
 
 export default class StarterScene extends Phaser.Scene {
   constructor() {
@@ -24,12 +27,14 @@ export default class StarterScene extends Phaser.Scene {
     this.load.image('kitchen', 'assets/images/cozy_christmas_kitchen.png');
     this.load.image('cooking-board', 'assets/images/STATIONS/cooking_board.png');
     this.load.image('ladder', 'assets/images/ladder.png');
+
     STATION_HIGHLIGHTS.forEach(({ key }) => {
       this.load.image(
         `station-${key}`,
         `assets/images/STATIONS/Station Highlights/${key}.png`,
       );
     });
+
     this.load.spritesheet('chef', 'assets/sprites/CHEF/snow_spirit_sheet.png', {
       frameWidth: 313,
       frameHeight: 313,
@@ -38,7 +43,6 @@ export default class StarterScene extends Phaser.Scene {
 
   create() {
     const { width, height } = this.scale.gameSize;
-    const centerX = width / 2;
     const scaleX = width / MOVEMENT_REFERENCE_SIZE.width;
     const scaleY = height / MOVEMENT_REFERENCE_SIZE.height;
 
@@ -50,7 +54,7 @@ export default class StarterScene extends Phaser.Scene {
       .setOrigin(0)
       .setDisplaySize(width, height);
 
-    this.stationHighlights = STATION_HIGHLIGHTS.map(({ key, bounds, offsetX = 0, offsetY = 0 }) => {
+    this.stationHighlights = STATION_HIGHLIGHTS.map(({ key, bounds }) => {
       const [x, y, stationWidth, stationHeight] = bounds;
       const horizontalPadding = Math.max(12, stationWidth * 0.2);
       const verticalPadding = Math.max(18, stationHeight * 0.35);
@@ -58,12 +62,12 @@ export default class StarterScene extends Phaser.Scene {
       return {
         image: this.add.image(0, 0, `station-${key}`)
           .setOrigin(0)
-          .setPosition(offsetX * width, offsetY * height)
           .setDisplaySize(width, height)
+          .setDepth(1)
           .setVisible(false),
         zone: new Phaser.Geom.Rectangle(
-          (x - horizontalPadding) / STATION_REFERENCE_SIZE.width * width + offsetX * width,
-          (y - verticalPadding) / STATION_REFERENCE_SIZE.height * height + offsetY * height,
+          (x - horizontalPadding) / STATION_REFERENCE_SIZE.width * width,
+          (y - verticalPadding) / STATION_REFERENCE_SIZE.height * height,
           (stationWidth + horizontalPadding * 2) / STATION_REFERENCE_SIZE.width * width,
           (stationHeight + verticalPadding * 2) / STATION_REFERENCE_SIZE.height * height,
         ),
@@ -71,7 +75,7 @@ export default class StarterScene extends Phaser.Scene {
     });
 
     const boardWidth = width * 0.085;
-    this.add.image(centerX - width * 0.023, height * 0.363, 'cooking-board')
+    this.add.image(width * 0.477, height * 0.363, 'cooking-board')
       .setDisplaySize(boardWidth, boardWidth * (887 / 1774));
 
     const ladderWidth = width * 0.1;
@@ -80,34 +84,43 @@ export default class StarterScene extends Phaser.Scene {
 
     this.physics.world.setBounds(
       85 * scaleX,
-      245 * scaleY,
+      152 * scaleY,
       635 * scaleX,
-      175 * scaleY,
+      268 * scaleY,
     );
 
-    this.chef = this.physics.add.sprite(170 * scaleX, 345 * scaleY, 'chef', 0).setScale(0.35);
+    this.chef = this.physics.add.sprite(170 * scaleX, 345 * scaleY, 'chef', 0)
+      .setScale(0.35);
     this.chef.setCollideWorldBounds(true);
 
     const { width: frameWidth, height: frameHeight } = this.chef.frame;
     this.chef.body.setSize(frameWidth * 0.25, frameHeight * 0.12);
     this.chef.body.setOffset(frameWidth * 0.375, frameHeight * 0.82);
 
-    const addBlocker = (x, y, blockWidth, blockHeight) => {
+    const addBlocker = (left, top, right, bottom) => {
       const blocker = this.add.rectangle(
-        x * scaleX,
-        y * scaleY,
-        blockWidth * scaleX,
-        blockHeight * scaleY,
+        (left + right) / 2 * scaleX,
+        (top + bottom) / 2 * scaleY,
+        (right - left) * scaleX,
+        (bottom - top) * scaleY,
         0xff0000,
         0,
       );
+
       this.physics.add.existing(blocker, true);
       this.physics.add.collider(this.chef, blocker);
     };
 
-    addBlocker(400, 342, 300, 115);
-    addBlocker(220, 340, 48, 48);
-    addBlocker(580, 340, 48, 48);
+    addBlocker(250, 273, 539, 396); // Island
+    addBlocker(202, 313, 245, 368); // Left stool
+    addBlocker(545, 313, 589, 368); // Right stool
+
+    // this leaves the ladder opening between x = 416 and x = 460
+    // the counter collision boxes
+    addBlocker(85, 152, 150, 245);   // beside the sink
+    addBlocker(150, 186, 416, 245);  // below the sink and counter
+    addBlocker(460, 186, 697, 245);  // the stove and spice jars
+    addBlocker(697, 152, 720, 245);  
 
     this.arrows = this.input.keyboard.createCursorKeys();
     this.wasd = this.input.keyboard.addKeys({
@@ -117,16 +130,12 @@ export default class StarterScene extends Phaser.Scene {
       right: 'D',
     });
 
-    const directions = [
-      { name: 'down', start: 0 },
-      { name: 'up', start: 4 },
-      { name: 'left', start: 8 },
-      { name: 'right', start: 12 },
-    ];
+    Object.entries(IDLE_FRAMES).forEach(([direction, start]) => {
+      const key = `chef-${direction}`;
+      if (this.anims.exists(key)) return;
 
-    directions.forEach(({ name, start }) => {
       this.anims.create({
-        key: `chef-${name}`,
+        key,
         frames: this.anims.generateFrameNumbers('chef', {
           frames: [start + 1, start + 2, start + 3, start + 2],
         }),
@@ -145,33 +154,26 @@ export default class StarterScene extends Phaser.Scene {
       - Number(this.arrows.up.isDown || this.wasd.up.isDown);
 
     if (horizontal || vertical) {
-      this.chef.setVelocity(horizontal * 120, vertical * 120);
+      this.chef.setVelocity(horizontal, vertical);
       this.chef.body.velocity.normalize().scale(120);
-      let direction = this.chefDirection;
-      if (horizontal < 0) direction = 'left';
-      else if (horizontal > 0) direction = 'right';
-      else if (vertical < 0) direction = 'up';
-      else if (vertical > 0) direction = 'down';
 
-      if (direction !== this.chefDirection) {
-        this.chefDirection = direction;
-      }
-      this.chef.play(`chef-${direction}`, true);
+      if (horizontal < 0) this.chefDirection = 'left';
+      else if (horizontal > 0) this.chefDirection = 'right';
+      else if (vertical < 0) this.chefDirection = 'up';
+      else this.chefDirection = 'down';
+
+      this.chef.play(`chef-${this.chefDirection}`, true);
     } else {
       this.chef.setVelocity(0, 0);
       this.chef.stop();
-      const idleFrames = {
-        down: 0,
-        up: 4,
-        left: 8,
-        right: 12,
-      };
-      this.chef.setFrame(idleFrames[this.chefDirection]);
+      this.chef.setFrame(IDLE_FRAMES[this.chefDirection]);
     }
 
     const chefBounds = this.chef.getBounds();
     this.stationHighlights.forEach(({ image, zone }) => {
-      image.setVisible(Phaser.Geom.Intersects.RectangleToRectangle(chefBounds, zone));
+      image.setVisible(
+        Phaser.Geom.Intersects.RectangleToRectangle(chefBounds, zone),
+      );
     });
   }
 }

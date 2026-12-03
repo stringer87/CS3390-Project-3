@@ -87,18 +87,18 @@ export default class MixGame extends MiniGame {
 
        this.sparkle();
 
-        this.scene.time.delayedCall(2000, () => this.finish());
+        this.delayedCall(2000, () => this.finish());
     }
 
     sparkle() {
         this.bowl.setFrame(4);
-        this.scene.time.addEvent({
+        this.timers.push(this.scene.time.addEvent({
             delay: 250,
             repeat: 7,
             callback: () => {
                 const nextFrame = this.bowl.frame.name === 4 ? 5 : 4;
                 this.bowl.setFrame(nextFrame);
             },
-        });
+        }));
     }
 }

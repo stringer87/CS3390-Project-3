@@ -70,7 +70,7 @@ export default class FridgeGame extends MiniGame {
 
         if (this.grabbedItems.length === this.neededItems.length) {
             this.isDoneGrabbing = true;
-            this.scene.time.delayedCall(500, () => this.finish());
+            this.delayedCall(500, () => this.finish());
         }
     }
 

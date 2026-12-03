@@ -1,6 +1,6 @@
 import MiniGame from './MiniGame.js';
 
-const FRIDGE_ITEMS = ['egg', 'milk', 'butter', 'chicken', 'mixed_veggies'];
+const FRIDGE_ITEMS = ['egg', 'milk', 'butter', 'chicken', 'mixed_veggies', 'water'];
 
 export default class FridgeGame extends MiniGame {
     build(screenWidth, screenHeight) {
@@ -21,22 +21,25 @@ export default class FridgeGame extends MiniGame {
         const title = this.scene.add.text(centerX, screenHeight * 0.22, 'Grab what you need', {
             fontSize: '20px',
             color: '#ffffff',
+            backgroundColor: '#3e2418',
+            padding: { x: 10, y: 4 },
         });
         title.setOrigin(0.5);
 
-        const fridge = this.scene.add.image(centerX + 140, centerY + 10, 'fridge-inside');
+        const fridge = this.scene.add.image(centerX + 78, centerY + 10, 'fridge-inside');
         fridge.setScale(1.1);
 
-        this.container.add([title, fridge]);
+        this.container.add([fridge, title]);
 
-        const fridgeMiddle = centerX + 62;
+        const fridgeMiddle = centerX;
 
         const shelfSpots = [
-            { x: fridgeMiddle - 45, y: centerY - 56 },
-            { x: fridgeMiddle + 45, y: centerY - 56 },
-            { x: fridgeMiddle - 45, y: centerY + 21 },
-            { x: fridgeMiddle + 45, y: centerY + 21 },
-            { x: fridgeMiddle, y: centerY + 89 },
+            { x: fridgeMiddle - 48, y: centerY - 56 },
+            { x: fridgeMiddle + 48, y: centerY - 50 },
+            { x: fridgeMiddle - 48, y: centerY + 31 },
+            { x: fridgeMiddle + 48, y: centerY + 31 },
+            { x: fridgeMiddle - 48, y: centerY + 95 },
+            { x: fridgeMiddle + 48, y: centerY + 95 },
         ];
 
         for (let i = 0; i < FRIDGE_ITEMS.length; i++) {
@@ -45,7 +48,7 @@ export default class FridgeGame extends MiniGame {
 
             const picture = this.scene.add.image(spot.x, spot.y, 'food-' + itemName);
             const biggestSide = Math.max(picture.width, picture.height);
-            picture.setScale(56 / biggestSide);
+            picture.setScale(70 / biggestSide);
             picture.setOrigin(0.5, 1);
 
             this.container.add(picture);

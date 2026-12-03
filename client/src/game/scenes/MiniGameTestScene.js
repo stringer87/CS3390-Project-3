@@ -27,6 +27,7 @@ export default class MiniGameTestScene extends Phaser.Scene {
     this.load.image('food-butter', 'assets/images/FOOD/Ingredients/Butter.png');
     this.load.image('food-chicken', 'assets/images/FOOD/Ingredients/Chicken.png');
     this.load.image('food-mixed_veggies', 'assets/images/FOOD/Ingredients/Mixed Veggies.png');
+    this.load.image('food-water', 'assets/images/FOOD/Ingredients/Water.png');
   }
 
   create() {

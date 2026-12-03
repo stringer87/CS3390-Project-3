@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
 
+//[x, y, width, height]
 const STATION_HIGHLIGHTS = [
   { key: 'fridge-door', bounds: [115, 335, 100, 80] },
   { key: 'oven-door', bounds: [890, 364, 156, 70] },
   { key: 'stove-pot', bounds: [888, 286, 86, 32] },
   { key: 'mixing-bowl', bounds: [754, 484, 110, 91] },
-  { key: 'cutting-board', bounds: [598, 296, 126, 69] },
+  { key: 'cutting-board', bounds: [598, 296, 70, 50] },
   { key: 'snow-globe', bounds: [205, 139, 71, 24] },
   { key: 'upper-pantry-jar', bounds: [356, 134, 56, 23] },
   { key: 'lower-pantry-jar', bounds: [357, 217, 55, 22] },
@@ -27,6 +28,7 @@ export default class StarterScene extends Phaser.Scene {
     this.load.image('kitchen', 'assets/images/cozy_christmas_kitchen.png');
     this.load.image('cooking-board', 'assets/images/STATIONS/cooking_board.png');
     this.load.image('ladder', 'assets/images/ladder.png');
+    this.load.image('bulb-glow', 'assets/sprites/christmas-bulb-glow.png');
 
     STATION_HIGHLIGHTS.forEach(({ key }) => {
       this.load.image(
@@ -120,7 +122,7 @@ export default class StarterScene extends Phaser.Scene {
     addBlocker(85, 152, 150, 245);   // beside the sink
     addBlocker(150, 186, 416, 245);  // below the sink and counter
     addBlocker(460, 186, 697, 245);  // the stove and spice jars
-    addBlocker(697, 152, 720, 245);  
+    addBlocker(697, 152, 720, 245);
 
     this.arrows = this.input.keyboard.createCursorKeys();
     this.wasd = this.input.keyboard.addKeys({
@@ -145,7 +147,34 @@ export default class StarterScene extends Phaser.Scene {
     });
 
     this.chefDirection = 'down';
+
+    const bulbs = [
+      [63, 61], [348, 76], [513, 76], [754, 78],
+      [1069, 76], [1264, 61], [1267, 210], [1264, 273],
+      [1261, 310], [1286, 369],
+    ];
+
+    this.bulbGlows = bulbs.map(([x, y]) =>
+      this.add.image(x * width / 1366, y * height / 838, 'bulb-glow')
+        .setDisplaySize(26 * width / 1366, 26 * height / 838)
+        .setAlpha(0)
+    );
   }
+
+// makes the light twinkles
+// TODO: make this twinkle after an amount of points added
+  twinkleLights() {
+  this.tweens.killTweensOf(this.bulbGlows);
+  this.bulbGlows.forEach(glow => glow.setAlpha(0));
+
+  this.tweens.add({
+    targets: this.bulbGlows,
+    alpha: 0.85,
+    duration: 150,
+    delay: this.tweens.stagger(25),
+    yoyo: true,
+  });
+}
 
   update() {
     const horizontal = Number(this.arrows.right.isDown || this.wasd.right.isDown)

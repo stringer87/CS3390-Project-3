@@ -6,6 +6,7 @@ const BOWL_BY_RECIPE = {
     salad: 'salad-mix',
     winter_potato_soup: 'soup-mix',
 };
+const POUR_ENDING_RECIPES = ['winter_potato_soup', 'salad'];
 
 export default class MixGame extends MiniGame {
     build(screenWidth, screenHeight) {
@@ -24,8 +25,9 @@ export default class MixGame extends MiniGame {
 
         const bowlName = BOWL_BY_RECIPE[this.recipe.id] || 'bowl-mix';
         this.bowl = this.scene.add.sprite(this.centerX, this.centerY, bowlName, 0);
-        this.isSoup = this.recipe.id === 'winter_potato_soup';
-        this.bowl.setScale(this.isSoup ? 2 : 2);
+        this.hasPourEnding = POUR_ENDING_RECIPES.includes(this.recipe.id);
+        this.bowlName = bowlName;
+        this.bowl.setScale(2);
 
         this.spoon = this.scene.add.image(this.centerX + 120, this.centerY - 60, 'wooden-spoon');
         this.spoon.setOrigin(0.25, 0.85);
@@ -89,8 +91,8 @@ export default class MixGame extends MiniGame {
         const speedBonus = Math.max(0, 150 - Math.floor(this.secondsPassed * 10));
         this.addPoints(100 + speedBonus);
 
-        if (this.isSoup) {
-            this.playSoupEnding();
+        if (this.hasPourEnding) {
+            this.playPourEnding();
             return;
         }
 
@@ -98,19 +100,20 @@ export default class MixGame extends MiniGame {
         this.scene.time.delayedCall(2000, () => this.finish());
     }
 
-    playSoupEnding() {
+    playPourEnding() {
         this.spoon.setVisible(false);
 
-        if (!this.scene.anims.exists('soup-ending')) {
+        const endingName = 'ending-' + this.recipe.id;
+        if (!this.scene.anims.exists(endingName)) {
             this.scene.anims.create({
-                key: 'soup-ending',
-                frames: this.scene.anims.generateFrameNumbers('soup-mix', { start: 4, end: 17 }),
+                key: endingName,
+                frames: this.scene.anims.generateFrameNumbers(this.bowlName, { start: 4, end: 17 }),
                 frameRate: 6,
                 repeat: 0,
             });
         }
 
-        this.bowl.play('soup-ending');
+        this.bowl.play(endingName);
         this.bowl.once('animationcomplete', () => {
             this.scene.time.delayedCall(1000, () => this.finish());
         });

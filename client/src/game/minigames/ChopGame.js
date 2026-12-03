@@ -92,16 +92,7 @@ export default class ChopGame extends MiniGame {
             const pushApart = (i - (numberOfSlices - 1) / 2) * 6;
 
 
-            const shadow = this.scene.add.ellipse(
-                this.centerX + pushApart,
-                this.centerY + (this.pictureHeight * VEGGIE_SIZE) / 2,
-                sliceWidth * VEGGIE_SIZE,
-                8,
-                0x000000,
-                0.3,
-            );
-            this.container.add(shadow);
-            this.slices.push(shadow);
+
 
             const slice = this.scene.add.image(this.centerX + pushApart, this.centerY, this.pictureName);
             slice.setScale(VEGGIE_SIZE);

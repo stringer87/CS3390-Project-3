@@ -41,6 +41,16 @@
       "file": "counter-spice-jars.png",
       "x": 0,
       "y": 0
+    },
+    "mixing-bowl": {
+      "file": "mixing-bowl.png",
+      "x": 0,
+      "y": 0
+    },
+    "cutting-board": {
+      "file": "cutting-board.png",
+      "x": 0,
+      "y": 0
     }
   }
 }

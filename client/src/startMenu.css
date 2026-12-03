@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Mountains+of+Christmas:wght@700&display=swap');
 
-/* Scoped styles: safe to import alongside the existing React and Phaser app. */
 .start-menu, .start-menu * { box-sizing: border-box; }
 .start-menu {
   position: relative;

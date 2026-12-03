@@ -5,22 +5,22 @@ export default class MiniGame {
         this.onFinish = onFinish;
         this.points = 0;
         this.isOver = false;
-        this.popup = null;
+        this.container = null;
     }
 
     start() {
         const screenWidth = this.scene.scale.width;
         const screenHeight = this.scene.scale.height;
 
-        this.popup = this.scene.add.container(0, 0);
-        this.popup.setDepth(1000);
+        this.container = this.scene.add.container(0, 0);
+        this.container.setDepth(1000);
 
         const background = this.scene.add.rectangle(
             screenWidth / 2, screenHeight / 2,
             screenWidth * 0.6, screenHeight * 0.6,
             0x000000, 0.8,
         );
-        this.popup.add(background);
+        this.container.add(background);
 
         this.build(screenWidth, screenHeight);
 
@@ -62,7 +62,7 @@ export default class MiniGame {
         this.scene.input.off('pointermove', this.mouseMoved, this);
         this.scene.input.off('pointerup', this.mouseReleased, this);
 
-        this.popup.destroy();
+        this.container.destroy();
         this.onFinish(this.points);
     }
 }

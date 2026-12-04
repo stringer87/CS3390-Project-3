@@ -9,6 +9,7 @@ import OvenGame from "../minigames/OvenGame.js";
 import recipes from "../data/recipes.json";
 import RecipeMenu from "../ui/RecipeMenu.js";
 import RecipeCard from "../ui/RecipeCard.js";
+import RecipeSummary from "../ui/RecipeSummary.js";
 
 const STATION_GAMES = {
   "fridge-door": { Game: FridgeGame, label: "Open fridge" },
@@ -488,6 +489,7 @@ export default class StarterScene extends Phaser.Scene {
         this.currentRecipe = recipe;
         this.recipeScore = 0;
         this.stepIndex = 0;
+        this.results = [];
         this.timeLeft = seconds;
         this.recipeInfo.setText(`Recipe: ${recipe.name}\nTest score: 0`);
       });
@@ -524,11 +526,20 @@ export default class StarterScene extends Phaser.Scene {
     this.miniGame = new Game(this, this.currentRecipe, (points) => {
       this.recipeScore += points;
       this.miniGame = null;
+      this.results.push({ station: this.nextStation(), points });
       this.stepIndex += 1;
       this.recipeInfo.setText(
         `Recipe: ${this.currentRecipe.name}\nTest score: ${this.recipeScore}`,
       );
       this.christmasTwinkle.flashOnEarn(points);
+
+      if (this.nextStation() === null) {
+        const recipe = this.currentRecipe;
+        this.currentRecipe = null;
+        new RecipeSummary(this, recipe, this.results, this.recipeScore, () =>
+          this.openRecipeMenu(),
+        ).open();
+      }
     });
     this.miniGame.textureKey = textureKey;
     this.miniGame.start();

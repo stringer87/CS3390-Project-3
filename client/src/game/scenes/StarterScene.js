@@ -325,8 +325,6 @@ export default class StarterScene extends Phaser.Scene {
     });
   }
 
-<<<<<<< HEAD
-=======
   openMiniGame(Game) {
     if (this.miniGame || !this.currentRecipe) return;
 
@@ -352,16 +350,11 @@ export default class StarterScene extends Phaser.Scene {
     this.miniGame = null;
   }
 
->>>>>>> dbe86d46d23defbd839bb8dac1db74816b4382bb
   // makes the light twinkles
   // TODO: make this twinkle after an amount of points added
   twinkleLights() {
     this.tweens.killTweensOf(this.bulbGlows);
-<<<<<<< HEAD
-    this.bulbGlows.forEach(glow => glow.setAlpha(0));
-=======
     this.bulbGlows.forEach((glow) => glow.setAlpha(0));
->>>>>>> dbe86d46d23defbd839bb8dac1db74816b4382bb
 
     this.tweens.add({
       targets: this.bulbGlows,

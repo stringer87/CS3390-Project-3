@@ -23,9 +23,17 @@ export default class MiniGame {
         );
         this.container.add(background);
 
+        const interactPrompt = this.scene.interactPrompt;
         const closeHint = this.scene.add.text(
-            screenWidth / 2, screenHeight * 0.93, 'Escape to cancel',
-            { fontSize: '18px', color: '#ffffff' },
+            interactPrompt?.x ?? screenWidth / 2,
+            interactPrompt?.y ?? screenHeight * 0.93,
+            'Escape to cancel',
+            {
+                fontSize: interactPrompt?.style.fontSize ?? '16px',
+                color: interactPrompt?.style.color ?? '#ffd677',
+                align: 'center',
+                wordWrap: { width: this.scene.controlCard ? this.scene.controlCard.displayWidth - 40 : screenWidth * 0.6 },
+            },
         ).setOrigin(0.5);
         this.container.add(closeHint);
 

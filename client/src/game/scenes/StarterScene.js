@@ -2,13 +2,24 @@ import Phaser from "phaser";
 import FridgeGame from "../minigames/FridgeGame.js";
 import ChopGame from "../minigames/ChopGame.js";
 import MixGame from "../minigames/MixGame.js";
+import OvenGame from "../minigames/OvenGame.js";
 import recipes from "../data/recipes.json";
+import RecipeMenu from "../ui/RecipeMenu.js";
 
 const STATION_GAMES = {
   "fridge-door": { Game: FridgeGame, label: "Open fridge" },
   "cutting-board": { Game: ChopGame, label: "Chop ingredients" },
   "mixing-bowl": { Game: MixGame, label: "Mix ingredients" },
-  "stove-pot": { Game: MixGame, label: "Mix ingredients", textureKey: "pot-mix" },
+  "stove-pot": { Game: MixGame, label: "Stir soup" },
+  "oven-door": { Game: OvenGame, label: "Use oven" },
+};
+
+const STEPS_BY_RECIPE = {
+  sugar_cookies: ["fridge-door", "mixing-bowl", "oven-door"],
+  chicken_pot_pie: ["fridge-door", "cutting-board", "oven-door"],
+  roasted_winter_veggies: ["fridge-door", "cutting-board", "oven-door"],
+  salad: ["fridge-door", "cutting-board", "mixing-bowl"],
+  winter_potato_soup: ["fridge-door", "cutting-board", "stove-pot"],
 };
 
 //[x, y, width, height]
@@ -175,10 +186,10 @@ export default class StarterScene extends Phaser.Scene {
           ((y - verticalPadding) / STATION_REFERENCE_SIZE.height) * height,
           ((stationWidth + horizontalPadding * 2) /
             STATION_REFERENCE_SIZE.width) *
-            width,
+          width,
           ((stationHeight + verticalPadding * 2) /
             STATION_REFERENCE_SIZE.height) *
-            height,
+          height,
         ),
       };
     });
@@ -281,13 +292,11 @@ export default class StarterScene extends Phaser.Scene {
     this.activeStation = null;
     this.miniGame = null;
     this.recipeScore = 0;
-    // TODO: Use the recipe selected by the player.
-    this.currentRecipe = recipes.find(
-      (recipe) => recipe.id === "chicken_pot_pie",
-    );
+    this.currentRecipe = null;
+    this.stepIndex = 0;
 
     this.recipeInfo = this.add
-      .text(16, 16, `Recipe: ${this.currentRecipe.name}\nTest score: 0`, {
+      .text(16, 16, "Pick a recipe", {
         fontSize: "18px",
         color: "#ffffff",
         backgroundColor: "#17372b",
@@ -319,6 +328,19 @@ export default class StarterScene extends Phaser.Scene {
         this.miniGame = null;
       }
     });
+
+    const menu = new RecipeMenu(this, recipes, (recipe) => {
+      this.currentRecipe = recipe;
+      this.recipeScore = 0;
+      this.stepIndex = 0;
+      this.recipeInfo.setText(`Recipe: ${recipe.name}\nTest score: 0`);
+    });
+    menu.open();
+  }
+
+  nextStation() {
+    const steps = STEPS_BY_RECIPE[this.currentRecipe.id] ?? [];
+    return steps[this.stepIndex] ?? null;
   }
 
   openMiniGame(Game, textureKey) {
@@ -332,6 +354,7 @@ export default class StarterScene extends Phaser.Scene {
     this.miniGame = new Game(this, this.currentRecipe, (points) => {
       this.recipeScore += points;
       this.miniGame = null;
+      this.stepIndex += 1;
       this.recipeInfo.setText(
         `Recipe: ${this.currentRecipe.name}\nTest score: ${this.recipeScore}`,
       );
@@ -363,6 +386,7 @@ export default class StarterScene extends Phaser.Scene {
   }
 
   update(time, delta) {
+    if (!this.currentRecipe) return;
     const pressedE = Phaser.Input.Keyboard.JustDown(this.interactKey);
     const pressedEscape = Phaser.Input.Keyboard.JustDown(this.closeKey);
 
@@ -434,8 +458,15 @@ export default class StarterScene extends Phaser.Scene {
     }
 
     if (pressedE && this.activeStation) {
-      const { Game, textureKey } = STATION_GAMES[this.activeStation.key];
-      this.openMiniGame(Game, textureKey);
+      if (this.activeStation.key === this.nextStation()) {
+        const { Game, textureKey } = STATION_GAMES[this.activeStation.key];
+        this.openMiniGame(Game, textureKey);
+      } else {
+        this.recipeScore -= 10;
+        this.recipeInfo.setText(
+          `Recipe: ${this.currentRecipe.name}\nTest score: ${this.recipeScore}\nWrong station! -10`,
+        );
+      }
     }
   }
 }

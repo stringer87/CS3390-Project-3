@@ -122,19 +122,54 @@ export default class StarterScene extends Phaser.Scene {
     );
 
     // Oven, switch, mitt and baking sheets
-    this.load.spritesheet("oven-closed", "assets/images/MINIGAMES/oven-off-on-solid-black-window-sprite-sheet.png", { frameWidth: 320, frameHeight: 256 });
-    this.load.spritesheet("oven-switch", "assets/images/MINIGAMES/oven-matched-light-switch-sprite-sheet.png", { frameWidth: 64, frameHeight: 96 });
-    this.load.image("oven-mitt", "assets/images/MINIGAMES/christmas-oven-mitt.png");
-    this.load.spritesheet("bake-sugar_cookies", "assets/images/MINIGAMES/sugar-cookies-raw-to-burnt.png", { frameWidth: 192, frameHeight: 128 });
-    this.load.spritesheet("bake-chicken_pot_pie", "assets/images/MINIGAMES/chicken-pot-pie-baking-sprite-sheet.png", { frameWidth: 192, frameHeight: 128 });
-    this.load.spritesheet("bake-roasted_winter_veggies", "assets/images/MINIGAMES/roasted-winter-veggies-baking-sprite-sheet.png", { frameWidth: 192, frameHeight: 128 });
+    this.load.spritesheet(
+      "oven-closed",
+      "assets/images/MINIGAMES/oven-off-on-solid-black-window-sprite-sheet.png",
+      { frameWidth: 320, frameHeight: 256 },
+    );
+    this.load.spritesheet(
+      "oven-switch",
+      "assets/images/MINIGAMES/oven-matched-light-switch-sprite-sheet.png",
+      { frameWidth: 64, frameHeight: 96 },
+    );
+    this.load.image(
+      "oven-mitt",
+      "assets/images/MINIGAMES/christmas-oven-mitt.png",
+    );
+    this.load.spritesheet(
+      "bake-sugar_cookies",
+      "assets/images/MINIGAMES/sugar-cookies-raw-to-burnt.png",
+      { frameWidth: 192, frameHeight: 128 },
+    );
+    this.load.spritesheet(
+      "bake-chicken_pot_pie",
+      "assets/images/MINIGAMES/chicken-pot-pie-baking-sprite-sheet.png",
+      { frameWidth: 192, frameHeight: 128 },
+    );
+    this.load.spritesheet(
+      "bake-roasted_winter_veggies",
+      "assets/images/MINIGAMES/roasted-winter-veggies-baking-sprite-sheet.png",
+      { frameWidth: 192, frameHeight: 128 },
+    );
 
     // Finished dishes for the recipe menu
-    this.load.image("dish-sugar_cookies", "assets/images/FOOD/Dishes/Sugar Cookies.png");
-    this.load.image("dish-chicken_pot_pie", "assets/images/FOOD/Dishes/Chicken Pot Pie.png");
-    this.load.image("dish-roasted_winter_veggies", "assets/images/FOOD/Dishes/Roasted Winter Veggies.png");
+    this.load.image(
+      "dish-sugar_cookies",
+      "assets/images/FOOD/Dishes/Sugar Cookies.png",
+    );
+    this.load.image(
+      "dish-chicken_pot_pie",
+      "assets/images/FOOD/Dishes/Chicken Pot Pie.png",
+    );
+    this.load.image(
+      "dish-roasted_winter_veggies",
+      "assets/images/FOOD/Dishes/Roasted Winter Veggies.png",
+    );
     this.load.image("dish-salad", "assets/images/FOOD/Dishes/Salad.png");
-    this.load.image("dish-winter_potato_soup", "assets/images/FOOD/Dishes/Winter Potato Soup.png");
+    this.load.image(
+      "dish-winter_potato_soup",
+      "assets/images/FOOD/Dishes/Winter Potato Soup.png",
+    );
 
     STATION_HIGHLIGHTS.forEach(({ key }) => {
       this.load.image(
@@ -154,11 +189,13 @@ export default class StarterScene extends Phaser.Scene {
     const scaleX = width / MOVEMENT_REFERENCE_SIZE.width;
     const scaleY = height / MOVEMENT_REFERENCE_SIZE.height;
 
-    this.add
+    this.controlCard = this.add
       .image(width - 30, height - 30, "controlCard")
       .setOrigin(1, 1)
       .setScale(1)
       .setDepth(20);
+
+          const cardBounds = this.controlCard.getBounds();
 
     this.add
       .image(0, 0, "forest-background")
@@ -295,24 +332,24 @@ export default class StarterScene extends Phaser.Scene {
     this.currentRecipe = null;
     this.stepIndex = 0;
 
-    this.recipeInfo = this.add
+        this.recipeInfo = this.add
       .text(16, 16, "Pick a recipe", {
         fontSize: "18px",
         color: "#ffffff",
         backgroundColor: "#17372b",
         padding: { x: 8, y: 5 },
       })
-      .setDepth(20);
+      .setDepth(21);
 
     this.interactPrompt = this.add
-      .text(0, 0, "[E] Interact", {
+      .text(cardBounds.centerX, cardBounds.centerY + 10, "[E] Interact", {
         fontSize: "16px",
         color: "#ffd677",
-        backgroundColor: "#17372b",
-        padding: { x: 8, y: 5 },
+        align: "center",
+        wordWrap: { width: cardBounds.width - 40 },
       })
-      .setOrigin(0.5, 1)
-      .setDepth(20)
+      .setOrigin(0.5)
+      .setDepth(21)
       .setVisible(false);
 
     this.interactKey = this.input.keyboard.addKey(
@@ -449,12 +486,9 @@ export default class StarterScene extends Phaser.Scene {
 
     this.interactPrompt.setVisible(this.activeStation !== null);
     if (this.activeStation) {
-      this.interactPrompt
-        .setText(`[E] ${STATION_GAMES[this.activeStation.key].label}`)
-        .setPosition(
-          this.activeStation.zone.centerX,
-          this.activeStation.zone.y - 4,
-        );
+      this.interactPrompt.setText(
+        `[E] ${STATION_GAMES[this.activeStation.key].label}`,
+      );
     }
 
     if (pressedE && this.activeStation) {

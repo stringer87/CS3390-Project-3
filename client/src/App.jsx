@@ -3,6 +3,7 @@ import GameCanvas from "./components/GameCanvas.jsx";
 import StartMenu from "./startMenu.jsx";
 import SettingsPage from "./settings.jsx";
 import LeaderBoard from "./leaderBoard.jsx";
+import SoundController from "./soundController.js";
 
 const defaultSettings = {
   characterKey: "human_chef",
@@ -14,33 +15,44 @@ const defaultSettings = {
 export default function App() {
   const [started, setStarted] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [LeaderboardOpen, setLeaderBoardOpen] = useState(false);
+  const [leaderboardOpen, setLeaderboardOpen] = useState(false);
   const [player, setPlayer] = useState(null);
   const [settings, setSettings] = useState(() => {
     try {
       const saved = localStorage.getItem("gameSettings");
-
-      return saved
-        ? { ...defaultSettings, ...JSON.parse(saved) }
-        : defaultSettings;
+      return saved ? { ...defaultSettings, ...JSON.parse(saved) } : defaultSettings;
     } catch {
       return defaultSettings;
     }
   });
+  const [soundController, setSoundController] = useState(null);
 
-  function savedGameSettings(updatedSettings) {
+  useEffect(() => {
+    return () => soundController?.dispose();
+  }, [soundController]);
+
+  function saveGameSettings(updatedSettings) {
     setSettings(updatedSettings);
-
+    soundController?.applySettings(updatedSettings);
     localStorage.setItem("gameSettings", JSON.stringify(updatedSettings));
+  }
+
+  function startGame() {
+    const controller = soundController ?? new SoundController(settings);
+    if (!soundController) setSoundController(controller);
+    controller.playMusic();
+    setStarted(true);
+  }
+
+  function returnToMainMenu() {
+    soundController?.pauseMusic();
+    setStarted(false);
   }
 
   useEffect(() => {
     async function loadSavedPlayer() {
       const playerId = localStorage.getItem("playerId");
-
-      if (!playerId) {
-        return;
-      }
+      if (!playerId) return;
 
       try {
         const response = await fetch(`/api/players/${playerId}`);
@@ -70,7 +82,7 @@ export default function App() {
     return (
       <SettingsPage
         settings={settings}
-        onSaveSettings={savedGameSettings}
+        onSaveSettings={saveGameSettings}
         onBack={() => setSettingsOpen(false)}
         onSave={(savedPlayer) => {
           localStorage.setItem("playerId", String(savedPlayer.id));
@@ -82,16 +94,16 @@ export default function App() {
     );
   }
 
-  if (LeaderboardOpen) {
-    return <LeaderBoard onBack={() => setLeaderBoardOpen(false)} />;
+  if (leaderboardOpen) {
+    return <LeaderBoard onBack={() => setLeaderboardOpen(false)} />;
   }
 
   if (!started) {
     return (
       <StartMenu
         playerName={player?.displayName ?? "Chef"}
-        onStart={() => setStarted(true)}
-        onLeaderboard={() => setLeaderBoardOpen(true)}
+        onStart={startGame}
+        onLeaderboard={() => setLeaderboardOpen(true)}
         onSettings={() => setSettingsOpen(true)}
         backgroundUrl="/assets/images/cozy_christmas_kitchen.png"
       />
@@ -100,7 +112,10 @@ export default function App() {
 
   return (
     <main>
-      <GameCanvas onMainMenu={() => setStarted(false)} />
+      <GameCanvas
+        onMainMenu={returnToMainMenu}
+        soundController={soundController}
+      />
     </main>
   );
 }

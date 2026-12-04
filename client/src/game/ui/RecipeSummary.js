@@ -27,11 +27,12 @@ export default class RecipeSummary {
             .setInteractive({ useHandCursor: true });
 
         const background = this.scene.add
-            .rectangle(centerX, centerY, width * 0.5, height * 0.6, 0x000000, 0.6);
+            .image(centerX, centerY, "score-panel")
+            .setDisplaySize(width * 0.32, height * 0.38);
 
         const title = this.scene.add
-            .text(centerX, centerY - height * 0.24, `${this.recipe.name} finished!`, {
-                fontSize: "26px",
+            .text(centerX, centerY - height * 0.12, `${this.recipe.name} finished!`, {
+                fontSize: "24px",
                 color: "#ffd677",
             })
             .setOrigin(0.5);
@@ -46,23 +47,23 @@ export default class RecipeSummary {
         }
 
         const list = this.scene.add
-            .text(centerX, centerY - 10, lines.join("\n"), {
+            .text(centerX, centerY - 15, lines.join("\n"), {
                 fontSize: "18px",
                 color: "#ffffff",
                 align: "center",
-                lineSpacing: 6,
+                lineSpacing: 4,
             })
             .setOrigin(0.5);
 
         const totalText = this.scene.add
-            .text(centerX, centerY + height * 0.17, `Total: ${this.total}`, {
+            .text(centerX, centerY + height * 0.07, `Total: ${this.total}`, {
                 fontSize: "24px",
                 color: "#ffd677",
             })
             .setOrigin(0.5);
 
         const hint = this.scene.add
-            .text(centerX, centerY + height * 0.25, "Click to continue", {
+            .text(centerX, centerY + height * 0.13, "Click to continue", {
                 fontSize: "14px",
                 color: "#dddddd",
             })

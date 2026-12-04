@@ -59,6 +59,7 @@ export default class StarterScene extends Phaser.Scene {
     preloadKitchenTwinkle(this, 'assets/sprites/christmas-bulb-glow.png');
 
     this.load.image("controlCard", "assets/images/green-bell-message-box.png");
+    this.load.image("score-panel", "assets/images/cozy-kitchen-score-panel-no-divider.png");
 
     this.load.image(
       "forest-background",

@@ -41,6 +41,46 @@ export default class StarterScene extends Phaser.Scene {
       frameWidth: 313,
       frameHeight: 313,
     });
+
+    // Mini-game assets (fridge, chop, mix, oven) and recipe menu dishes.
+
+    // Mix bowls and spoon
+    this.load.spritesheet('bowl-mix', 'assets/images/MINIGAMES/bowl_mix_sheet.png', { frameWidth: 128, frameHeight: 128 });
+    this.load.spritesheet('salad-mix', 'assets/images/MINIGAMES/winter-salad-mix-pour-matching-ingredients.png', { frameWidth: 256, frameHeight: 192 });
+    this.load.spritesheet('soup-mix', 'assets/images/MINIGAMES/winter-potato-soup-combined-sprite-sheet.png', { frameWidth: 256, frameHeight: 192 });
+    this.load.image('wooden-spoon', 'assets/images/MINIGAMES/wooden_spoon.png');
+
+    // Chop veggies, knife and board
+    this.load.image('veg-carrot', 'assets/images/MINIGAMES/whole-carrot.png');
+    this.load.image('veg-celery', 'assets/images/MINIGAMES/celery-stalk.png');
+    this.load.image('veg-lettuce', 'assets/images/MINIGAMES/whole-lettuce.png');
+    this.load.image('veg-potato', 'assets/images/MINIGAMES/whole-potato.png');
+    this.load.image('knife', 'assets/images/MINIGAMES/chopping-chefs-knife.png');
+    this.load.image('chop-board', 'assets/images/STATIONS/cooking_board.png');
+
+    // Fridge and ingredients
+    this.load.image('fridge-inside', 'assets/images/MINIGAMES/open-fridge-no-door.png');
+    this.load.image('food-egg', 'assets/images/MINIGAMES/christmas-egg-carton.png');
+    this.load.image('food-milk', 'assets/images/FOOD/Ingredients/Milk.png');
+    this.load.image('food-butter', 'assets/images/FOOD/Ingredients/Butter.png');
+    this.load.image('food-chicken', 'assets/images/FOOD/Ingredients/Chicken.png');
+    this.load.image('food-mixed_veggies', 'assets/images/FOOD/Ingredients/Mixed Veggies.png');
+    this.load.image('food-potato', 'assets/images/MINIGAMES/whole-potato.png');
+
+    // Oven, switch, mitt and baking sheets
+    this.load.spritesheet('oven-closed', 'assets/images/MINIGAMES/oven-off-on-solid-black-window-sprite-sheet.png', { frameWidth: 320, frameHeight: 256 });
+    this.load.spritesheet('oven-switch', 'assets/images/MINIGAMES/oven-matched-light-switch-sprite-sheet.png', { frameWidth: 64, frameHeight: 96 });
+    this.load.image('oven-mitt', 'assets/images/MINIGAMES/christmas-oven-mitt.png');
+    this.load.spritesheet('bake-sugar_cookies', 'assets/images/MINIGAMES/sugar-cookies-raw-to-burnt.png', { frameWidth: 192, frameHeight: 128 });
+    this.load.spritesheet('bake-chicken_pot_pie', 'assets/images/MINIGAMES/chicken-pot-pie-baking-sprite-sheet.png', { frameWidth: 192, frameHeight: 128 });
+    this.load.spritesheet('bake-roasted_winter_veggies', 'assets/images/MINIGAMES/roasted-winter-veggies-baking-sprite-sheet.png', { frameWidth: 192, frameHeight: 128 });
+
+    // Finished dishes for the recipe menu
+    this.load.image('dish-sugar_cookies', 'assets/images/FOOD/Dishes/Sugar Cookies.png');
+    this.load.image('dish-chicken_pot_pie', 'assets/images/FOOD/Dishes/Chicken Pot Pie.png');
+    this.load.image('dish-roasted_winter_veggies', 'assets/images/FOOD/Dishes/Roasted Winter Veggies.png');
+    this.load.image('dish-salad', 'assets/images/FOOD/Dishes/Salad.png');
+    this.load.image('dish-winter_potato_soup', 'assets/images/FOOD/Dishes/Winter Potato Soup.png');
   }
 
   create() {
@@ -161,20 +201,20 @@ export default class StarterScene extends Phaser.Scene {
     );
   }
 
-// makes the light twinkles
-// TODO: make this twinkle after an amount of points added
+  // makes the light twinkles
+  // TODO: make this twinkle after an amount of points added
   twinkleLights() {
-  this.tweens.killTweensOf(this.bulbGlows);
-  this.bulbGlows.forEach(glow => glow.setAlpha(0));
+    this.tweens.killTweensOf(this.bulbGlows);
+    this.bulbGlows.forEach(glow => glow.setAlpha(0));
 
-  this.tweens.add({
-    targets: this.bulbGlows,
-    alpha: 0.85,
-    duration: 150,
-    delay: this.tweens.stagger(25),
-    yoyo: true,
-  });
-}
+    this.tweens.add({
+      targets: this.bulbGlows,
+      alpha: 0.85,
+      duration: 150,
+      delay: this.tweens.stagger(25),
+      yoyo: true,
+    });
+  }
 
   update() {
     const horizontal = Number(this.arrows.right.isDown || this.wasd.right.isDown)

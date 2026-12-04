@@ -4,6 +4,7 @@ const STATION_NAMES = {
     "mixing-bowl": "Mixing bowl",
     "stove-pot": "Stove",
     "oven-door": "Oven",
+    "recipesheet": "Recipe peek",
 };
 
 export default class RecipeSummary {
@@ -31,7 +32,7 @@ export default class RecipeSummary {
             .setDisplaySize(width * 0.32, height * 0.38);
 
         const title = this.scene.add
-            .text(centerX, centerY - height * 0.12, `${this.recipe.name} finished!`, {
+            .text(centerX, centerY - height * 0.12, `Finished!`, {
                 fontSize: "24px",
                 color: "#ffd677",
             })

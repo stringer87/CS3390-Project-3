@@ -344,9 +344,9 @@ export default class StarterScene extends Phaser.Scene {
             ((x - horizontalPadding) / referenceSize.width) * width,
             ((y - verticalPadding) / referenceSize.height) * height,
             ((stationWidth + horizontalPadding * 2) / referenceSize.width) *
-              width,
+            width,
             ((stationHeight + verticalPadding * 2) / referenceSize.height) *
-              height,
+            height,
           ),
         };
       },
@@ -361,6 +361,7 @@ export default class StarterScene extends Phaser.Scene {
       .setDisplaySize(recipeSheetWidth, recipeSheetHeight)
       .setDepth(1);
     this.stationHighlights.push({
+      key: "recipesheet",
       image: this.add
         .image(recipeSheetX, recipeSheetY, "station-recipesheet")
         .setDisplaySize(recipeSheetWidth, recipeSheetHeight)
@@ -564,6 +565,19 @@ export default class StarterScene extends Phaser.Scene {
     this.recipeMenu.open();
   }
 
+
+  showRecipeAgain() {
+    this.recipeScore -= 25;
+    this.results.push({ station: "recipesheet", points: -25 });
+    this.viewingRecipe = true;
+    this.chef.setVelocity(0, 0);
+    this.chef.stop();
+    this.interactPrompt.setVisible(false);
+    new RecipeCard(this, this.currentRecipe, () => {
+      this.viewingRecipe = false;
+    }).open();
+  }
+
   nextStation() {
     const steps = STEPS_BY_RECIPE[this.currentRecipe.id] ?? [];
     return steps[this.stepIndex] ?? null;
@@ -670,7 +684,7 @@ export default class StarterScene extends Phaser.Scene {
       this.clockText.setText(`${minutes}:${seconds}`);
     }
 
-    if (this.recipeMenu.container || !this.currentRecipe) return;
+    if (this.recipeMenu.container || !this.currentRecipe || this.viewingRecipe) return;
     const pressedE = Phaser.Input.Keyboard.JustDown(this.interactKey);
     const pressedEscape = Phaser.Input.Keyboard.JustDown(this.closeKey);
 
@@ -760,11 +774,7 @@ export default class StarterScene extends Phaser.Scene {
       );
       image.setVisible(overlapping);
 
-      if (
-        STATION_GAMES[key] &&
-        overlapping &&
-        (!this.onIsland || key === nextStation)
-      ) {
+      if ((STATION_GAMES[key] || key === "recipesheet") && overlapping && (!this.onIsland || key === nextStation || key === "recipesheet")) {
         const distance = Phaser.Math.Distance.Between(
           this.chef.x,
           this.chef.y,
@@ -792,13 +802,16 @@ export default class StarterScene extends Phaser.Scene {
       return;
     }
     if (this.activeStation) {
-      this.interactPrompt.setText(
-        `[E] ${STATION_GAMES[this.activeStation.key].label}`,
-      );
+      const label = this.activeStation.key === "recipesheet"
+        ? "Read recipe (-25)"
+        : STATION_GAMES[this.activeStation.key].label;
+      this.interactPrompt.setText(`[E] ${label}`);
     }
 
     if (pressedE && this.activeStation) {
-      if (this.activeStation.key === nextStation) {
+      if (this.activeStation.key === "recipesheet") {
+        this.showRecipeAgain();
+      } else if (this.activeStation.key === nextStation) {
         const { Game, textureKey } = STATION_GAMES[this.activeStation.key];
         this.openMiniGame(Game, textureKey);
       } else {

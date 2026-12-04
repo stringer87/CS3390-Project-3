@@ -1,7 +1,12 @@
 import MiniGame from './MiniGame.js';
 
-const CIRCLES_NEEDED = 12;
+const CIRCLES_NEEDED = 10;
 const FULL_CIRCLE = Math.PI * 2;
+const BOWL_BY_RECIPE = {
+    salad: 'salad-mix',
+    winter_potato_soup: 'soup-mix',
+};
+const POUR_ENDING_RECIPES = ['winter_potato_soup', 'salad'];
 
 export default class MixGame extends MiniGame {
     build(screenWidth, screenHeight) {
@@ -18,9 +23,10 @@ export default class MixGame extends MiniGame {
         });
         title.setOrigin(0.5);
 
-        this.isSalad = this.recipe.id === 'salad';
-        const bowlName = this.isSalad ? 'salad-mix' : 'bowl-mix';
+        const bowlName = this.textureKey || BOWL_BY_RECIPE[this.recipe.id] || 'bowl-mix';
         this.bowl = this.scene.add.sprite(this.centerX, this.centerY, bowlName, 0);
+        this.hasPourEnding = bowlName !== 'pot-mix' && POUR_ENDING_RECIPES.includes(this.recipe.id);
+        this.bowlName = bowlName;
         this.bowl.setScale(2);
 
         this.spoon = this.scene.add.image(this.centerX + 120, this.centerY - 60, 'wooden-spoon');
@@ -85,20 +91,42 @@ export default class MixGame extends MiniGame {
         const speedBonus = Math.max(0, 150 - Math.floor(this.secondsPassed * 10));
         this.addPoints(100 + speedBonus);
 
-       this.sparkle();
+        if (this.hasPourEnding) {
+            this.playPourEnding();
+            return;
+        }
+        this.sparkle();
+        this.delayedCall(2000, () => this.finish());
+    }
 
-        this.scene.time.delayedCall(2000, () => this.finish());
+    playPourEnding() {
+        this.spoon.setVisible(false);
+
+        const endingName = 'ending-' + this.recipe.id;
+        if (!this.scene.anims.exists(endingName)) {
+            this.scene.anims.create({
+                key: endingName,
+                frames: this.scene.anims.generateFrameNumbers(this.bowlName, { start: 4, end: 17 }),
+                frameRate: 6,
+                repeat: 0,
+            });
+        }
+
+        this.bowl.play(endingName);
+        this.bowl.once('animationcomplete', () => {
+            this.scene.time.delayedCall(1000, () => this.finish());
+        });
     }
 
     sparkle() {
         this.bowl.setFrame(4);
-        this.scene.time.addEvent({
+        this.timers.push(this.scene.time.addEvent({
             delay: 250,
             repeat: 7,
             callback: () => {
                 const nextFrame = this.bowl.frame.name === 4 ? 5 : 4;
                 this.bowl.setFrame(nextFrame);
             },
-        });
+        }));
     }
 }

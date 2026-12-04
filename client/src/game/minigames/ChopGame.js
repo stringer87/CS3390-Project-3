@@ -4,7 +4,7 @@ const VEGGIES_BY_RECIPE = {
     chicken_pot_pie: ['carrot', 'celery'],
     roasted_winter_veggies: ['carrot', 'potato'],
     salad: ['lettuce', 'carrot', 'celery'],
-    elf_potato_pancakes: ['potato'],
+      winter_potato_soup: ['potato', 'carrot'],
 };
 
 const CUTS_PER_VEGGIE = { carrot: 5, celery: 6, lettuce: 4, potato: 4 };
@@ -165,7 +165,7 @@ export default class ChopGame extends MiniGame {
 
         if (this.isVeggieDone()) {
             this.isPaused = true;
-            this.scene.time.delayedCall(1000, () => this.goToNextVeggie());
+            this.delayedCall(1000, () => this.goToNextVeggie());
         }
     }
 

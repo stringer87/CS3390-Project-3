@@ -1,8 +1,8 @@
 [
   {
     "id": "sugar_cookies",
-    "version": 1,
-    "name": "Sugar cookies",
+    "version": 2,
+    "name": "Sugar Cookies",
     "difficulty": "EASY",
     "availableInitially": true,
     "cookingTime": 10,
@@ -10,55 +10,61 @@
     "assetKey": "sugar_cookies",
     "ingredients": [
       {
-        "ingredientId": "flour",
-        "quantity": 1
-      },
-      {
         "ingredientId": "egg",
         "quantity": 1
       },
       {
         "ingredientId": "butter",
         "quantity": 1
+      },
+      {
+        "ingredientId": "flour",
+        "quantity": 1
       }
     ],
     "steps": [
       {
         "stepOrder": 1,
+        "stationId": "fridge",
+        "action": "GRAB",
+        "instruction": "Grab the egg and butter from the fridge.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 2,
+        "stationId": "flour_jar",
+        "action": "POUR",
+        "instruction": "Pour the flour into the bowl.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 3,
+        "stationId": "bowl",
+        "action": "MIX",
+        "instruction": "Mix the dough.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 4,
         "stationId": "oven",
         "action": "BAKE",
-        "instruction": "Prepare Sugar cookies at the Oven.",
-        "duration": 10,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "flour",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "egg",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "butter",
-            "quantity": 1
-          }
-        ]
+        "instruction": "Bake the cookies until golden.",
+        "isRequired": true
       }
     ]
   },
   {
-    "id": "butter_biscuits",
-    "version": 1,
-    "name": "Butter biscuits",
-    "difficulty": "EASY",
+    "id": "chicken_pot_pie",
+    "version": 2,
+    "name": "Chicken Pot Pie",
+    "difficulty": "MEDIUM",
     "availableInitially": true,
-    "cookingTime": 12,
-    "burnTime": 19,
-    "assetKey": "butter_biscuits",
+    "cookingTime": 25,
+    "burnTime": 35,
+    "assetKey": "chicken_pot_pie",
     "ingredients": [
       {
-        "ingredientId": "flour",
+        "ingredientId": "chicken",
         "quantity": 1
       },
       {
@@ -66,51 +72,7 @@
         "quantity": 1
       },
       {
-        "ingredientId": "butter",
-        "quantity": 1
-      }
-    ],
-    "steps": [
-      {
-        "stepOrder": 1,
-        "stationId": "oven",
-        "action": "BAKE",
-        "instruction": "Prepare Butter biscuits at the Oven.",
-        "duration": 12,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "flour",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "milk",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "butter",
-            "quantity": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "veggies_stew",
-    "version": 1,
-    "name": "Veggies Stew",
-    "difficulty": "EASY",
-    "availableInitially": true,
-    "cookingTime": 18,
-    "burnTime": 28,
-    "assetKey": "veggies_stew",
-    "ingredients": [
-      {
         "ingredientId": "mixed_veggies",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "water",
         "quantity": 1
       },
       {
@@ -121,32 +83,49 @@
     "steps": [
       {
         "stepOrder": 1,
-        "stationId": "stove",
-        "action": "COOK",
-        "instruction": "Prepare Veggies Stew at the Stove.",
-        "duration": 18,
+        "stationId": "fridge",
+        "action": "GRAB",
+        "instruction": "Grab the chicken, milk and veggies from the fridge.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 2,
+        "stationId": "flour_jar",
+        "action": "POUR",
+        "instruction": "Pour the flour into the bowl.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 3,
+        "stationId": "cutting_board",
+        "action": "CHOP",
+        "instruction": "Chop the carrot and celery.",
         "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "mixed_veggies",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "water",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "flour",
-            "quantity": 1
-          }
+        "chop": [
+          "carrot",
+          "celery"
         ]
+      },
+      {
+        "stepOrder": 4,
+        "stationId": "bowl",
+        "action": "MIX",
+        "instruction": "Mix the filling.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 5,
+        "stationId": "oven",
+        "action": "BAKE",
+        "instruction": "Bake the pie until golden.",
+        "isRequired": true
       }
     ]
   },
   {
     "id": "roasted_winter_veggies",
-    "version": 1,
-    "name": "Roasted winter veggies",
+    "version": 2,
+    "name": "Roasted Winter Veggies",
     "difficulty": "EASY",
     "availableInitially": true,
     "cookingTime": 15,
@@ -165,276 +144,35 @@
     "steps": [
       {
         "stepOrder": 1,
+        "stationId": "fridge",
+        "action": "GRAB",
+        "instruction": "Grab the veggies and butter from the fridge.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 2,
+        "stationId": "cutting_board",
+        "action": "CHOP",
+        "instruction": "Chop the carrot and potato.",
+        "isRequired": true,
+        "chop": [
+          "carrot",
+          "potato"
+        ]
+      },
+      {
+        "stepOrder": 3,
         "stationId": "oven",
         "action": "BAKE",
-        "instruction": "Prepare Roasted winter veggies at the Oven.",
-        "duration": 15,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "mixed_veggies",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "butter",
-            "quantity": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "roasted_chicken",
-    "version": 1,
-    "name": "Roasted chicken",
-    "difficulty": "EASY",
-    "availableInitially": true,
-    "cookingTime": 22,
-    "burnTime": 32,
-    "assetKey": "roasted_chicken",
-    "ingredients": [
-      {
-        "ingredientId": "chicken",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "butter",
-        "quantity": 1
-      }
-    ],
-    "steps": [
-      {
-        "stepOrder": 1,
-        "stationId": "oven",
-        "action": "BAKE",
-        "instruction": "Prepare Roasted chicken at the Oven.",
-        "duration": 22,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "chicken",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "butter",
-            "quantity": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "snowy_mashed_potatoes",
-    "version": 1,
-    "name": "Snowy mashed potatoes",
-    "difficulty": "EASY",
-    "availableInitially": true,
-    "cookingTime": 14,
-    "burnTime": 22,
-    "assetKey": "snowy_mashed_potatoes",
-    "ingredients": [
-      {
-        "ingredientId": "potato",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "milk",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "butter",
-        "quantity": 1
-      }
-    ],
-    "steps": [
-      {
-        "stepOrder": 1,
-        "stationId": "stove",
-        "action": "COOK",
-        "instruction": "Prepare Snowy mashed potatoes at the Stove.",
-        "duration": 14,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "potato",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "milk",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "butter",
-            "quantity": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "elf_potato_pancakes",
-    "version": 1,
-    "name": "Elf potato pancakes",
-    "difficulty": "EASY",
-    "availableInitially": false,
-    "cookingTime": 12,
-    "burnTime": 17,
-    "assetKey": "elf_potato_pancakes",
-    "ingredients": [
-      {
-        "ingredientId": "potato",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "flour",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "egg",
-        "quantity": 1
-      }
-    ],
-    "steps": [
-      {
-        "stepOrder": 1,
-        "stationId": "stove",
-        "action": "COOK",
-        "instruction": "Prepare Elf potato pancakes at the Stove.",
-        "duration": 12,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "potato",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "flour",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "egg",
-            "quantity": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "winter_potato_soup",
-    "version": 1,
-    "name": "Winter potato soup",
-    "difficulty": "EASY",
-    "availableInitially": true,
-    "cookingTime": 20,
-    "burnTime": 30,
-    "assetKey": "winter_potato_soup",
-    "ingredients": [
-      {
-        "ingredientId": "potato",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "mixed_veggies",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "water",
-        "quantity": 1
-      }
-    ],
-    "steps": [
-      {
-        "stepOrder": 1,
-        "stationId": "stove",
-        "action": "COOK",
-        "instruction": "Prepare Winter potato soup at the Stove.",
-        "duration": 20,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "potato",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "mixed_veggies",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "water",
-            "quantity": 1
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "chicken_pot_pie",
-    "version": 1,
-    "name": "Chicken pot pie",
-    "difficulty": "EASY",
-    "availableInitially": false,
-    "cookingTime": 25,
-    "burnTime": 35,
-    "assetKey": "chicken_pot_pie",
-    "ingredients": [
-      {
-        "ingredientId": "chicken",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "milk",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "flour",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "water",
-        "quantity": 1
-      },
-      {
-        "ingredientId": "mixed_veggies",
-        "quantity": 1
-      }
-    ],
-    "steps": [
-      {
-        "stepOrder": 1,
-        "stationId": "oven",
-        "action": "BAKE",
-        "instruction": "Prepare Chicken pot pie at the Oven.",
-        "duration": 25,
-        "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "chicken",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "milk",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "flour",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "water",
-            "quantity": 1
-          },
-          {
-            "ingredientId": "mixed_veggies",
-            "quantity": 1
-          }
-        ]
+        "instruction": "Roast the veggies until golden.",
+        "isRequired": true
       }
     ]
   },
   {
     "id": "salad",
-    "version": 1,
-    "name": "Salad",
+    "version": 2,
+    "name": "Holiday Salad",
     "difficulty": "EASY",
     "availableInitially": true,
     "cookingTime": 0,
@@ -449,17 +187,76 @@
     "steps": [
       {
         "stepOrder": 1,
+        "stationId": "fridge",
+        "action": "GRAB",
+        "instruction": "Grab the veggies from the fridge.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 2,
         "stationId": "cutting_board",
         "action": "CHOP",
-        "instruction": "Prepare Salad at the Cutting Board.",
-        "duration": 0,
+        "instruction": "Chop the lettuce, carrot and celery.",
         "isRequired": true,
-        "ingredients": [
-          {
-            "ingredientId": "mixed_veggies",
-            "quantity": 1
-          }
+        "chop": [
+          "lettuce",
+          "carrot",
+          "celery"
         ]
+      },
+      {
+        "stepOrder": 3,
+        "stationId": "bowl",
+        "action": "MIX",
+        "instruction": "Toss the salad.",
+        "isRequired": true
+      }
+    ]
+  },
+  {
+    "id": "winter_potato_soup",
+    "version": 2,
+    "name": "Winter Potato Soup",
+    "difficulty": "EASY",
+    "availableInitially": true,
+    "cookingTime": 20,
+    "burnTime": 30,
+    "assetKey": "winter_potato_soup",
+    "ingredients": [
+      {
+        "ingredientId": "potato",
+        "quantity": 1
+      },
+      {
+        "ingredientId": "mixed_veggies",
+        "quantity": 1
+      }
+    ],
+    "steps": [
+      {
+        "stepOrder": 1,
+        "stationId": "fridge",
+        "action": "GRAB",
+        "instruction": "Grab the potato and veggies from the fridge.",
+        "isRequired": true
+      },
+      {
+        "stepOrder": 2,
+        "stationId": "cutting_board",
+        "action": "CHOP",
+        "instruction": "Chop the potato and carrot.",
+        "isRequired": true,
+        "chop": [
+          "potato",
+          "carrot"
+        ]
+      },
+      {
+        "stepOrder": 3,
+        "stationId": "stove",
+        "action": "MIX",
+        "instruction": "Stir the soup in the pot.",
+        "isRequired": true
       }
     ]
   }

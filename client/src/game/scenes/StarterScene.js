@@ -35,6 +35,9 @@ export default class StarterScene extends Phaser.Scene {
   }
 
   preload() {
+    const gameSettings = JSON.parse(localStorage.getItem("gameSettings"));
+    const characterModel = `${gameSettings?.characterKey ?? "human_chef"}_sheet.png`;
+
     this.load.image(
       "forest-background",
       "assets/images/forest-green-background.png",
@@ -50,27 +53,47 @@ export default class StarterScene extends Phaser.Scene {
       "fridge-inside",
       "assets/images/MINIGAMES/open-fridge-no-door.png",
     );
-    this.load.image("food-egg", "assets/images/MINIGAMES/christmas-egg-carton.png");
+    this.load.image(
+      "food-egg",
+      "assets/images/MINIGAMES/christmas-egg-carton.png",
+    );
     this.load.image("food-milk", "assets/images/FOOD/Ingredients/Milk.png");
     this.load.image("food-butter", "assets/images/FOOD/Ingredients/Butter.png");
-    this.load.image("food-chicken", "assets/images/FOOD/Ingredients/Chicken.png");
-    this.load.image("food-mixed_veggies", "assets/images/FOOD/Ingredients/Mixed Veggies.png");
+    this.load.image(
+      "food-chicken",
+      "assets/images/FOOD/Ingredients/Chicken.png",
+    );
+    this.load.image(
+      "food-mixed_veggies",
+      "assets/images/FOOD/Ingredients/Mixed Veggies.png",
+    );
 
     this.load.image("veg-carrot", "assets/images/MINIGAMES/whole-carrot.png");
     this.load.image("veg-celery", "assets/images/MINIGAMES/celery-stalk.png");
     this.load.image("veg-lettuce", "assets/images/MINIGAMES/whole-lettuce.png");
     this.load.image("veg-potato", "assets/images/MINIGAMES/whole-potato.png");
-    this.load.image("knife", "assets/images/MINIGAMES/chopping-chefs-knife.png");
+    this.load.image(
+      "knife",
+      "assets/images/MINIGAMES/chopping-chefs-knife.png",
+    );
     this.load.image("chop-board", "assets/images/STATIONS/cooking_board.png");
 
-    this.load.spritesheet("bowl-mix", "assets/images/MINIGAMES/bowl_mix_sheet.png", {
-      frameWidth: 128,
-      frameHeight: 128,
-    });
-    this.load.spritesheet("salad-mix", "assets/images/MINIGAMES/salad_mix_sheet.png", {
-      frameWidth: 128,
-      frameHeight: 128,
-    });
+    this.load.spritesheet(
+      "bowl-mix",
+      "assets/images/MINIGAMES/bowl_mix_sheet.png",
+      {
+        frameWidth: 128,
+        frameHeight: 128,
+      },
+    );
+    this.load.spritesheet(
+      "salad-mix",
+      "assets/images/MINIGAMES/salad_mix_sheet.png",
+      {
+        frameWidth: 128,
+        frameHeight: 128,
+      },
+    );
     this.load.image("wooden-spoon", "assets/images/MINIGAMES/wooden_spoon.png");
 
     STATION_HIGHLIGHTS.forEach(({ key }) => {
@@ -80,7 +103,7 @@ export default class StarterScene extends Phaser.Scene {
       );
     });
 
-    this.load.spritesheet("chef", "assets/sprites/CHEF/snow_spirit_sheet.png", {
+    this.load.spritesheet("chef", `assets/sprites/CHEF/${characterModel}`, {
       frameWidth: 313,
       frameHeight: 313,
     });
@@ -223,12 +246,18 @@ export default class StarterScene extends Phaser.Scene {
     this.miniGame = null;
     this.recipeScore = 0;
     // TODO: Use the recipe selected by the player.
-    this.currentRecipe = recipes.find((recipe) => recipe.id === "chicken_pot_pie");
+    this.currentRecipe = recipes.find(
+      (recipe) => recipe.id === "chicken_pot_pie",
+    );
 
-    this.recipeInfo = this.add.text(
-      16, 16, `Recipe: ${this.currentRecipe.name}\nTest score: 0`,
-      { fontSize: "18px", color: "#ffffff", backgroundColor: "#17372b", padding: { x: 8, y: 5 } },
-    ).setDepth(20);
+    this.recipeInfo = this.add
+      .text(16, 16, `Recipe: ${this.currentRecipe.name}\nTest score: 0`, {
+        fontSize: "18px",
+        color: "#ffffff",
+        backgroundColor: "#17372b",
+        padding: { x: 8, y: 5 },
+      })
+      .setDepth(20);
 
     this.interactPrompt = this.add
       .text(0, 0, "[E] Interact", {
@@ -267,7 +296,9 @@ export default class StarterScene extends Phaser.Scene {
     this.miniGame = new Game(this, this.currentRecipe, (points) => {
       this.recipeScore += points;
       this.miniGame = null;
-      this.recipeInfo.setText(`Recipe: ${this.currentRecipe.name}\nTest score: ${this.recipeScore}`);
+      this.recipeInfo.setText(
+        `Recipe: ${this.currentRecipe.name}\nTest score: ${this.recipeScore}`,
+      );
       if (points > 0) this.twinkleLights();
     });
     this.miniGame.start();
@@ -343,7 +374,10 @@ export default class StarterScene extends Phaser.Scene {
 
       if (STATION_GAMES[key] && overlapping) {
         const distance = Phaser.Math.Distance.Between(
-          this.chef.x, this.chef.y, zone.centerX, zone.centerY,
+          this.chef.x,
+          this.chef.y,
+          zone.centerX,
+          zone.centerY,
         );
         if (distance < closestDistance) {
           closestDistance = distance;
@@ -356,7 +390,10 @@ export default class StarterScene extends Phaser.Scene {
     if (this.activeStation) {
       this.interactPrompt
         .setText(`[E] ${STATION_GAMES[this.activeStation.key].label}`)
-        .setPosition(this.activeStation.zone.centerX, this.activeStation.zone.y - 4);
+        .setPosition(
+          this.activeStation.zone.centerX,
+          this.activeStation.zone.y - 4,
+        );
     }
 
     if (pressedE && this.activeStation) {

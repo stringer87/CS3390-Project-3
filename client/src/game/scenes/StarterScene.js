@@ -195,7 +195,7 @@ export default class StarterScene extends Phaser.Scene {
       .setScale(1)
       .setDepth(20);
 
-          const cardBounds = this.controlCard.getBounds();
+    const cardBounds = this.controlCard.getBounds();
 
     this.add
       .image(0, 0, "forest-background")
@@ -223,10 +223,10 @@ export default class StarterScene extends Phaser.Scene {
           ((y - verticalPadding) / STATION_REFERENCE_SIZE.height) * height,
           ((stationWidth + horizontalPadding * 2) /
             STATION_REFERENCE_SIZE.width) *
-          width,
+            width,
           ((stationHeight + verticalPadding * 2) /
             STATION_REFERENCE_SIZE.height) *
-          height,
+            height,
         ),
       };
     });
@@ -332,7 +332,7 @@ export default class StarterScene extends Phaser.Scene {
     this.currentRecipe = null;
     this.stepIndex = 0;
 
-        this.recipeInfo = this.add
+    this.recipeInfo = this.add
       .text(16, 16, "Pick a recipe", {
         fontSize: "18px",
         color: "#ffffff",
@@ -358,6 +358,12 @@ export default class StarterScene extends Phaser.Scene {
     this.closeKey = this.input.keyboard.addKey(
       Phaser.Input.Keyboard.KeyCodes.ESC,
     );
+    this.mainMenuKey = this.input.keyboard.addKey(
+      Phaser.Input.Keyboard.KeyCodes.M,
+    );
+    this.recipePickerKey = this.input.keyboard.addKey(
+      Phaser.Input.Keyboard.KeyCodes.N,
+    );
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       if (this.miniGame) {
@@ -366,13 +372,25 @@ export default class StarterScene extends Phaser.Scene {
       }
     });
 
-    const menu = new RecipeMenu(this, recipes, (recipe) => {
+    this.recipeMenu = new RecipeMenu(this, recipes, (recipe) => {
       this.currentRecipe = recipe;
       this.recipeScore = 0;
       this.stepIndex = 0;
       this.recipeInfo.setText(`Recipe: ${recipe.name}\nTest score: 0`);
     });
-    menu.open();
+    this.openRecipeMenu();
+  }
+
+  openRecipeMenu() {
+    if (this.recipeMenu.container) return;
+
+    this.cancelMiniGame();
+    this.chef.setVelocity(0, 0);
+    this.chef.stop();
+    this.chef.setFrame(IDLE_FRAMES[this.chefDirection]);
+    this.activeStation = null;
+    this.interactPrompt.setVisible(false);
+    this.recipeMenu.open();
   }
 
   nextStation() {
@@ -423,7 +441,17 @@ export default class StarterScene extends Phaser.Scene {
   }
 
   update(time, delta) {
-    if (!this.currentRecipe) return;
+    if (Phaser.Input.Keyboard.JustDown(this.mainMenuKey)) {
+      this.cancelMiniGame();
+      this.game.events.emit("main-menu");
+      return;
+    }
+
+    if (Phaser.Input.Keyboard.JustDown(this.recipePickerKey)) {
+      this.openRecipeMenu();
+    }
+
+    if (this.recipeMenu.container || !this.currentRecipe) return;
     const pressedE = Phaser.Input.Keyboard.JustDown(this.interactKey);
     const pressedEscape = Phaser.Input.Keyboard.JustDown(this.closeKey);
 

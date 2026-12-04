@@ -17,11 +17,13 @@ export default class MixGame extends MiniGame {
         this.secondsPassed = 0;
         this.isMixed = false;
 
+        /*
         const title = this.scene.add.text(this.centerX, screenHeight * 0.22, 'Hold and draw circles to mix', {
             fontSize: '20px',
             color: '#ffffff',
         });
         title.setOrigin(0.5);
+        */
 
         const bowlName = this.textureKey || BOWL_BY_RECIPE[this.recipe.id] || 'bowl-mix';
         this.bowl = this.scene.add.sprite(this.centerX, this.centerY, bowlName, 0);
@@ -33,7 +35,7 @@ export default class MixGame extends MiniGame {
         this.spoon.setOrigin(0.25, 0.85);
         this.spoon.setScale(1.5);
 
-        this.container.add([title, this.bowl, this.spoon]);
+        this.container.add([this.bowl, this.spoon]);
     }
 
     update(time, delta) {

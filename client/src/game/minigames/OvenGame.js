@@ -15,6 +15,7 @@ export default class OvenGame extends MiniGame {
         this.isHoldingMitt = false;
         this.secondsBaked = 0;
 
+        /*
         this.title = this.scene.add.text(this.centerX, screenHeight * 0.22, 'Turn the oven ON', {
             fontSize: '20px',
             color: '#ffffff',
@@ -22,6 +23,7 @@ export default class OvenGame extends MiniGame {
             padding: { x: 10, y: 4 },
         });
         this.title.setOrigin(0.5);
+        */
 
         // Oven sprite: frame 0 is off, frame 1 has fire.
         this.ovenX = this.centerX - 60;
@@ -45,7 +47,7 @@ export default class OvenGame extends MiniGame {
         this.mitt.setScale(1.2);
         this.mitt.setAlpha(0.4);
 
-        this.container.add([this.oven, this.food, this.switchPicture, this.mitt, this.title]);
+        this.container.add([this.oven, this.food, this.switchPicture, this.mitt]);
     }
 
     update(time, delta) {
@@ -57,7 +59,7 @@ export default class OvenGame extends MiniGame {
 
         if (!this.hasDinged && this.secondsBaked >= this.cookTime) {
             this.hasDinged = true;
-            this.title.setText('Ding! Turn it OFF and grab the tray');
+            //this.title.setText('Ding! Turn it OFF and grab the tray');
         }
     }
 
@@ -76,7 +78,7 @@ export default class OvenGame extends MiniGame {
 
         if (this.secondsBaked > 0 && this.oven.getBounds().contains(pointer.x, pointer.y)) {
             this.addPoints(-25);
-            this.title.setText('Ouch! Use the oven mitt');
+            // this.title.setText('Ouch! Use the oven mitt');
             this.scene.cameras.main.shake(100, 0.005);
         }
     }
@@ -106,9 +108,9 @@ export default class OvenGame extends MiniGame {
         if (this.isOn) {
             if (this.secondsBaked === 0) this.addPoints(50);
             this.mitt.setAlpha(1);
-            this.title.setText('Baking... watch the food');
+            // this.title.setText('Baking... watch the food');
         } else {
-            this.title.setText('Oven OFF. Grab the tray with the mitt');
+            //this.title.setText('Oven OFF. Grab the tray with the mitt');
         }
     }
 
@@ -146,16 +148,16 @@ export default class OvenGame extends MiniGame {
         this.food.setFrame(frame);
 
         if (frame <= 1) {
-            this.title.setText('Still raw!');
+            //this.title.setText('Still raw!');
         } else if (frame === 2) {
             this.addPoints(300);
-            this.title.setText('Golden! +300');
+            // this.title.setText('Golden! +300');
         } else if (frame === 3) {
             this.addPoints(100);
-            this.title.setText('A bit dark +100');
+            //this.title.setText('A bit dark +100');
         } else {
             this.addPoints(-50);
-            this.title.setText('Burnt! -50');
+            //this.title.setText('Burnt! -50');
         }
     }
 

@@ -18,8 +18,8 @@ export default class MiniGame {
 
         const background = this.scene.add.rectangle(
             screenWidth / 2, screenHeight / 2,
-            screenWidth * 0.6, screenHeight * 0.6,
-            0x000000, 0.8,
+            screenWidth, screenHeight,
+            0x000000, 0.75,
         );
         this.container.add(background);
 

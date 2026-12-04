@@ -23,11 +23,13 @@ export default class ChopGame extends MiniGame {
         this.isPaused = false;
         this.slices = [];
 
+        /*
         this.title = this.scene.add.text(this.centerX, screenHeight * 0.25, '', {
             fontSize: '20px',
             color: '#ffffff',
         });
         this.title.setOrigin(0.5);
+        */
 
         const board = this.scene.add.image(this.centerX + 50, this.centerY, 'chop-board');
         board.setDisplaySize(620, 310);
@@ -39,7 +41,7 @@ export default class ChopGame extends MiniGame {
         this.knife.setOrigin(0.05, 0.95);
         this.knife.setScale(1.5);
 
-        this.container.add([this.title, board, this.dottedLines, this.knife]);
+        this.container.add([board, this.dottedLines, this.knife]);
 
         this.showNextVeggie();
     }
@@ -66,7 +68,7 @@ export default class ChopGame extends MiniGame {
             this.cutLines.push({ x: this.veggieLeft + gap * i, isCut: false });
         }
 
-        this.title.setText('Swipe down to chop the ' + this.veggieName);
+        // this.title.setText('Swipe down to chop the ' + this.veggieName);
         this.drawSlices();
         this.drawDottedLines();
     }

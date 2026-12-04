@@ -25,6 +25,7 @@ export default class FridgeGame extends MiniGame {
     const centerX = screenWidth / 2;
     const centerY = screenHeight / 2;
 
+    /*
     const title = this.scene.add.text(
       centerX,
       screenHeight * 0.22,
@@ -37,6 +38,7 @@ export default class FridgeGame extends MiniGame {
       },
     );
     title.setOrigin(0.5);
+    */
 
     const fridge = this.scene.add.image(
       centerX + 78,
@@ -45,7 +47,7 @@ export default class FridgeGame extends MiniGame {
     );
     fridge.setScale(1.1);
 
-    this.container.add([fridge, title]);
+    this.container.add([fridge]);
 
     const fridgeMiddle = centerX;
 

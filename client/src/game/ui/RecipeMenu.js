@@ -27,15 +27,14 @@ export default class RecipeMenu {
         this.container.add(shade);
 
         const background = this.scene.add
-            .rectangle(centerX, centerY, width * 0.6, height * 0.6, 0x000000, 0.6)
+            .rectangle(centerX, centerY, width, height, 0x000000, 0.6)
             .setInteractive();
         this.container.add(background);
 
         const title = this.scene.add
-            .text(centerX, centerY - height * 0.23, "Pick a recipe", {
-                fontSize: "24px",
+            .text(centerX, centerY - height * 0.19, "Choose a dish!", {
+                fontSize: "28px",
                 color: "#ffffff",
-                backgroundColor: "#000000",
                 padding: { x: 10, y: 5 },
             })
             .setOrigin(0.5);
@@ -76,7 +75,7 @@ export default class RecipeMenu {
             })
             .setOrigin(0.5);
 
-    
+
         card.on("pointerdown", () => this.pick(recipe));
 
         this.container.add([card, dish, name]);

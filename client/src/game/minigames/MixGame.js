@@ -23,9 +23,9 @@ export default class MixGame extends MiniGame {
         });
         title.setOrigin(0.5);
 
-        const bowlName = BOWL_BY_RECIPE[this.recipe.id] || 'bowl-mix';
+        const bowlName = this.textureKey || BOWL_BY_RECIPE[this.recipe.id] || 'bowl-mix';
         this.bowl = this.scene.add.sprite(this.centerX, this.centerY, bowlName, 0);
-        this.hasPourEnding = POUR_ENDING_RECIPES.includes(this.recipe.id);
+        this.hasPourEnding = bowlName !== 'pot-mix' && POUR_ENDING_RECIPES.includes(this.recipe.id);
         this.bowlName = bowlName;
         this.bowl.setScale(2);
 

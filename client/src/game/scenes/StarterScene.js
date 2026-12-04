@@ -8,7 +8,7 @@ const STATION_GAMES = {
   "fridge-door": { Game: FridgeGame, label: "Open fridge" },
   "cutting-board": { Game: ChopGame, label: "Chop ingredients" },
   "mixing-bowl": { Game: MixGame, label: "Mix ingredients" },
-  "stove-pot": { Game: MixGame, label: "Mix ingredients" },
+  "stove-pot": { Game: MixGame, label: "Mix ingredients", textureKey: "pot-mix" },
 };
 
 //[x, y, width, height]
@@ -104,6 +104,11 @@ export default class StarterScene extends Phaser.Scene {
       { frameWidth: 256, frameHeight: 192 },
     );
     this.load.image("wooden-spoon", "assets/images/MINIGAMES/wooden_spoon.png");
+    this.load.spritesheet(
+      "pot-mix",
+      "assets/images/MINIGAMES/winter-potato-soup-six-frame-sprite-sheet.png",
+      { frameWidth: 128, frameHeight: 128 },
+    );
 
     // Oven, switch, mitt and baking sheets
     this.load.spritesheet("oven-closed", "assets/images/MINIGAMES/oven-off-on-solid-black-window-sprite-sheet.png", { frameWidth: 320, frameHeight: 256 });
@@ -316,7 +321,7 @@ export default class StarterScene extends Phaser.Scene {
     });
   }
 
-  openMiniGame(Game) {
+  openMiniGame(Game, textureKey) {
     if (this.miniGame || !this.currentRecipe) return;
 
     this.chef.setVelocity(0, 0);
@@ -332,6 +337,7 @@ export default class StarterScene extends Phaser.Scene {
       );
       if (points > 0) this.twinkleLights();
     });
+    this.miniGame.textureKey = textureKey;
     this.miniGame.start();
   }
 
@@ -428,7 +434,8 @@ export default class StarterScene extends Phaser.Scene {
     }
 
     if (pressedE && this.activeStation) {
-      this.openMiniGame(STATION_GAMES[this.activeStation.key].Game);
+      const { Game, textureKey } = STATION_GAMES[this.activeStation.key];
+      this.openMiniGame(Game, textureKey);
     }
   }
 }

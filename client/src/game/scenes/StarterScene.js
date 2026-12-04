@@ -494,13 +494,14 @@ export default class StarterScene extends Phaser.Scene {
     this.currentRecipe = null;
     this.stepIndex = 0;
 
-    this.recipeInfo = this.add
-      .text(16, 16, "Pick a recipe", {
+    this.recipeName = this.add
+      .text(cardBounds.centerX, cardBounds.top + 15, "Pick a recipe", {
         fontSize: "18px",
-        color: "#ffffff",
-        backgroundColor: "#17372b",
-        padding: { x: 8, y: 5 },
+        color: "#ffd677",
+        align: "center",
+        wordWrap: { width: cardBounds.width - 40 },
       })
+      .setOrigin(0.5, 0)
       .setDepth(21);
 
     this.interactPrompt = this.add
@@ -544,7 +545,7 @@ export default class StarterScene extends Phaser.Scene {
         this.stepIndex = 0;
         this.results = [];
         this.timeLeft = seconds;
-        this.recipeInfo.setText(`Recipe: ${recipe.name}\nTest score: 0`);
+        this.recipeName.setText(recipe.name);
       });
       card.open();
     });
@@ -581,9 +582,6 @@ export default class StarterScene extends Phaser.Scene {
       this.miniGame = null;
       this.results.push({ station: this.nextStation(), points });
       this.stepIndex += 1;
-      this.recipeInfo.setText(
-        `Recipe: ${this.currentRecipe.name}\nTest score: ${this.recipeScore}`,
-      );
       this.christmasTwinkle.flashOnEarn(points);
 
       if (this.nextStation() === null) {
@@ -805,9 +803,6 @@ export default class StarterScene extends Phaser.Scene {
         this.openMiniGame(Game, textureKey);
       } else {
         this.recipeScore -= 10;
-        this.recipeInfo.setText(
-          `Recipe: ${this.currentRecipe.name}\nTest score: ${this.recipeScore}\nWrong station! -10`,
-        );
       }
     }
   }

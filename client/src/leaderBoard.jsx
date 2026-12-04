@@ -2,6 +2,7 @@ import "./leaderBoard.css";
 import { getPlayer } from "./dbHelper/playerUtils";
 import { getRecipeAttempts } from "./dbHelper/leaderboardUtils";
 import { useEffect, useState } from "react";
+import recipes from "./game/data/recipes.json";
 
 export default function LeaderBoard({ onBack }) {
   const [leaderBoardData, setLeaderboardData] = useState([]);
@@ -42,13 +43,14 @@ export default function LeaderBoard({ onBack }) {
             <tr>
               <th scope="col">Rank</th>
               <th scope="col">Player</th>
+              <th scope="col">Recipe</th>
               <th scope="col">Score</th>
             </tr>
           </thead>
           <tbody>
             {entries.length === 0 ? (
               <tr>
-                <td colSpan="3" className="leaderboard-page__empty">
+                <td colSpan="4" className="leaderboard-page__empty">
                   No scores yet.
                 </td>
               </tr>
@@ -59,6 +61,10 @@ export default function LeaderBoard({ onBack }) {
                   <td>
                     {playerData.find((player) => player.id === entry.playerId)
                       ?.displayName ?? "Unknown player"}
+                  </td>
+                  <td>
+                    {recipes.find((recipe) => recipe.id === entry.recipeId)
+                      ?.name ?? entry.recipeId}
                   </td>
                   <td>{entry.score}</td>
                 </tr>

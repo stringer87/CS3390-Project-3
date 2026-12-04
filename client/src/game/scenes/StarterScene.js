@@ -1,7 +1,10 @@
-import Phaser from 'phaser';
-import { playClimb, preloadClimbs, kitchenClimbPoint } from './climbMech.js';
-import { installKitchenAmbience } from './kitchenAmbience.js';
-import { preloadKitchenTwinkle, createKitchenTwinkle } from './kitchenTwinkle.js';
+import Phaser from "phaser";
+import { playClimb, preloadClimbs, kitchenClimbPoint } from "./climbMech.js";
+import { installKitchenAmbience } from "./kitchenAmbience.js";
+import {
+  preloadKitchenTwinkle,
+  createKitchenTwinkle,
+} from "./kitchenTwinkle.js";
 import FridgeGame from "../minigames/FridgeGame.js";
 import ChopGame from "../minigames/ChopGame.js";
 import MixGame from "../minigames/MixGame.js";
@@ -10,6 +13,7 @@ import recipes from "../data/recipes.json";
 import RecipeMenu from "../ui/RecipeMenu.js";
 import RecipeCard from "../ui/RecipeCard.js";
 import RecipeSummary from "../ui/RecipeSummary.js";
+import { addRecipeAttempt } from "../../dbHelper/leaderboardUtils.js";
 
 const STATION_GAMES = {
   "fridge-door": { Game: FridgeGame, label: "Open fridge" },
@@ -29,17 +33,21 @@ const STEPS_BY_RECIPE = {
 
 // [x, y, width, height]
 const STATION_HIGHLIGHTS = [
-  { key: 'fridge-door', bounds: [115, 335, 100, 80] },
-  { key: 'oven-door', bounds: [890, 364, 156, 70] },
-  { key: 'stove-pot', bounds: [888, 286, 86, 32] },
-  { key: 'mixing-bowl', bounds: [754, 484, 110, 91] },
-  { key: 'cutting-board', bounds: [598, 296, 70, 50] },
-  { key: 'snow-globe', bounds: [205, 139, 71, 24] },
-  { key: 'upper-pantry-jar', bounds: [356, 134, 56, 23] },
-  { key: 'lower-pantry-jar', bounds: [357, 217, 55, 22] },
-  { key: 'sink-side-jars', bounds: [281, 219, 75, 21] },
-  { key: 'counter-spice-jars', bounds: [1073, 295, 102, 24] },
-  { key: 'book', bounds: [378, 125, 15, 51], referenceSize: { width: 1365, height: 768 } },
+  { key: "fridge-door", bounds: [115, 335, 100, 80] },
+  { key: "oven-door", bounds: [890, 364, 156, 70] },
+  { key: "stove-pot", bounds: [888, 286, 86, 32] },
+  { key: "mixing-bowl", bounds: [754, 484, 110, 91] },
+  { key: "cutting-board", bounds: [598, 296, 70, 50] },
+  { key: "snow-globe", bounds: [205, 139, 71, 24] },
+  { key: "upper-pantry-jar", bounds: [356, 134, 56, 23] },
+  { key: "lower-pantry-jar", bounds: [357, 217, 55, 22] },
+  { key: "sink-side-jars", bounds: [281, 219, 75, 21] },
+  { key: "counter-spice-jars", bounds: [1073, 295, 102, 24] },
+  {
+    key: "book",
+    bounds: [378, 125, 15, 51],
+    referenceSize: { width: 1365, height: 768 },
+  },
 ];
 
 const STATION_REFERENCE_SIZE = { width: 1366, height: 838 };
@@ -55,8 +63,8 @@ export default class StarterScene extends Phaser.Scene {
     const gameSettings = JSON.parse(localStorage.getItem("gameSettings"));
     const characterModel = `${gameSettings?.characterKey ?? "human_chef"}_sheet.png`;
 
-    preloadClimbs(this, 'assets/sprites');
-    preloadKitchenTwinkle(this, 'assets/sprites/christmas-bulb-glow.png');
+    preloadClimbs(this, "assets/sprites");
+    preloadKitchenTwinkle(this, "assets/sprites/christmas-bulb-glow.png");
 
     this.load.image("controlCard", "assets/images/green-bell-message-box.png");
 
@@ -71,12 +79,15 @@ export default class StarterScene extends Phaser.Scene {
       "assets/images/STATIONS/cooking_board.png",
     );
     this.load.image("ladder", "assets/images/ladder.png");
-    this.load.image('fridge-curtain', 'assets/images/STATIONS/fridge-curtain.png');
-    this.load.image('clock-frame', 'assets/images/STATIONS/clock-frame.png');
-    this.load.image('recipesheet', 'assets/images/STATIONS/recipesheet.png');
     this.load.image(
-      'station-recipesheet',
-      'assets/images/STATIONS/Station Highlights/recipesheet.png',
+      "fridge-curtain",
+      "assets/images/STATIONS/fridge-curtain.png",
+    );
+    this.load.image("clock-frame", "assets/images/STATIONS/clock-frame.png");
+    this.load.image("recipesheet", "assets/images/STATIONS/recipesheet.png");
+    this.load.image(
+      "station-recipesheet",
+      "assets/images/STATIONS/Station Highlights/recipesheet.png",
     );
     this.load.image(
       "fridge-inside",
@@ -131,11 +142,26 @@ export default class StarterScene extends Phaser.Scene {
     );
 
     // Recipe sheets
-    this.load.image("sheet-sugar_cookies", "assets/images/RECIPE_SHEETS/sugar-cookies-recipe-clipboard.png");
-    this.load.image("sheet-chicken_pot_pie", "assets/images/RECIPE_SHEETS/chicken-pot-pie-recipe-clipboard.png");
-    this.load.image("sheet-roasted_winter_veggies", "assets/images/RECIPE_SHEETS/roasted-winter-veggies-recipe-clipboard.png");
-    this.load.image("sheet-salad", "assets/images/RECIPE_SHEETS/holiday-salad-recipe-clipboard.png");
-    this.load.image("sheet-winter_potato_soup", "assets/images/RECIPE_SHEETS/winter-potato-soup-recipe-clipboard.png");
+    this.load.image(
+      "sheet-sugar_cookies",
+      "assets/images/RECIPE_SHEETS/sugar-cookies-recipe-clipboard.png",
+    );
+    this.load.image(
+      "sheet-chicken_pot_pie",
+      "assets/images/RECIPE_SHEETS/chicken-pot-pie-recipe-clipboard.png",
+    );
+    this.load.image(
+      "sheet-roasted_winter_veggies",
+      "assets/images/RECIPE_SHEETS/roasted-winter-veggies-recipe-clipboard.png",
+    );
+    this.load.image(
+      "sheet-salad",
+      "assets/images/RECIPE_SHEETS/holiday-salad-recipe-clipboard.png",
+    );
+    this.load.image(
+      "sheet-winter_potato_soup",
+      "assets/images/RECIPE_SHEETS/winter-potato-soup-recipe-clipboard.png",
+    );
 
     this.load.image("wooden-spoon", "assets/images/MINIGAMES/wooden_spoon.png");
     this.load.spritesheet(
@@ -208,7 +234,6 @@ export default class StarterScene extends Phaser.Scene {
   }
 
   create() {
-
     const { width, height } = this.scale.gameSize;
     const scaleX = width / MOVEMENT_REFERENCE_SIZE.width;
     const scaleY = height / MOVEMENT_REFERENCE_SIZE.height;
@@ -227,8 +252,8 @@ export default class StarterScene extends Phaser.Scene {
       .setDisplaySize(width, height)
       .setDepth(0);
 
-
-    const kitchen = this.add.image(0, 0, 'kitchen')
+    const kitchen = this.add
+      .image(0, 0, "kitchen")
       .setOrigin(0)
       .setDisplaySize(width, height);
     this.kitchenAmbience = installKitchenAmbience(this, kitchen);
@@ -236,38 +261,45 @@ export default class StarterScene extends Phaser.Scene {
 
     const point = (x, y) => kitchenClimbPoint(kitchen, [x, y]);
     const toWorld = ([x, y]) => [x * scaleX, y * scaleY];
-    const fridgeCurtainX = 166 * width / 1366;
-    const fridgeCurtainY = 251 * height / 838;
-    this.add.image(fridgeCurtainX, fridgeCurtainY, 'fridge-curtain')
-      .setDisplaySize(100 * width / 1366, 76 * height / 838)
+    const fridgeCurtainX = (166 * width) / 1366;
+    const fridgeCurtainY = (251 * height) / 838;
+    this.add
+      .image(fridgeCurtainX, fridgeCurtainY, "fridge-curtain")
+      .setDisplaySize((100 * width) / 1366, (76 * height) / 838)
       .setDepth(1.5);
-    this.add.image(fridgeCurtainX, fridgeCurtainY, 'clock-frame')
-      .setDisplaySize(132 * width / 1366, 64 * height / 838)
+    this.add
+      .image(fridgeCurtainX, fridgeCurtainY, "clock-frame")
+      .setDisplaySize((132 * width) / 1366, (64 * height) / 838)
       .setDepth(1.6);
     this.clockElapsedMilliseconds = 0;
     this.clockDisplayedSeconds = 0;
-    this.clockText = this.add.text(fridgeCurtainX, fridgeCurtainY, '00:00', {
-      fontFamily: 'Orbitron',
-      fontSize: '24px',
-      fontStyle: 'bold',
-      color: '#4d3025',
-      align: 'center',
-    })
+    this.clockText = this.add
+      .text(fridgeCurtainX, fridgeCurtainY, "00:00", {
+        fontFamily: "Orbitron",
+        fontSize: "24px",
+        fontStyle: "bold",
+        color: "#4d3025",
+        align: "center",
+      })
       .setOrigin(0.5)
       .setDepth(1.7);
 
-    const areaFromPoints = (start, end) => new Phaser.Geom.Rectangle(
-      start[0],
-      start[1],
-      end[0] - start[0],
-      end[1] - start[1],
-    );
+    const areaFromPoints = (start, end) =>
+      new Phaser.Geom.Rectangle(
+        start[0],
+        start[1],
+        end[0] - start[0],
+        end[1] - start[1],
+      );
     this.upperShelfBounds = areaFromPoints(point(223, 145), point(575, 233));
     // Walking left across this area on the sink starts the fridge climb.
     const [triggerLeft, triggerTop] = point(422, 345);
     const [triggerRight, triggerBottom] = point(462, 412);
     this.fridgeClimbZone = new Phaser.Geom.Rectangle(
-      triggerLeft, triggerTop, triggerRight - triggerLeft, triggerBottom - triggerTop,
+      triggerLeft,
+      triggerTop,
+      triggerRight - triggerLeft,
+      triggerBottom - triggerTop,
     );
 
     this.fridgeClimbWaypoints = [
@@ -293,37 +325,43 @@ export default class StarterScene extends Phaser.Scene {
     this.queuedStool = null;
     this.climbActive = false;
 
-    this.stationHighlights = STATION_HIGHLIGHTS.map(({ key, bounds, referenceSize = STATION_REFERENCE_SIZE }) => {
-      const [x, y, stationWidth, stationHeight] = bounds;
-      const horizontalPadding = Math.max(12, stationWidth * 0.2);
-      const verticalPadding = Math.max(18, stationHeight * 0.35);
+    this.stationHighlights = STATION_HIGHLIGHTS.map(
+      ({ key, bounds, referenceSize = STATION_REFERENCE_SIZE }) => {
+        const [x, y, stationWidth, stationHeight] = bounds;
+        const horizontalPadding = Math.max(12, stationWidth * 0.2);
+        const verticalPadding = Math.max(18, stationHeight * 0.35);
 
-      return {
-        key,
-        image: this.add
-          .image(0, 0, `station-${key}`)
-          .setOrigin(0)
-          .setDisplaySize(width, height)
-          .setDepth(1)
-          .setVisible(false),
-        zone: new Phaser.Geom.Rectangle(
-          (x - horizontalPadding) / referenceSize.width * width,
-          (y - verticalPadding) / referenceSize.height * height,
-          (stationWidth + horizontalPadding * 2) / referenceSize.width * width,
-          (stationHeight + verticalPadding * 2) / referenceSize.height * height,
-        ),
-      };
-    });
+        return {
+          key,
+          image: this.add
+            .image(0, 0, `station-${key}`)
+            .setOrigin(0)
+            .setDisplaySize(width, height)
+            .setDepth(1)
+            .setVisible(false),
+          zone: new Phaser.Geom.Rectangle(
+            ((x - horizontalPadding) / referenceSize.width) * width,
+            ((y - verticalPadding) / referenceSize.height) * height,
+            ((stationWidth + horizontalPadding * 2) / referenceSize.width) *
+              width,
+            ((stationHeight + verticalPadding * 2) / referenceSize.height) *
+              height,
+          ),
+        };
+      },
+    );
 
     const recipeSheetWidth = width * 0.07;
     const recipeSheetHeight = recipeSheetWidth * (68 / 88);
     const recipeSheetX = width * 0.5;
     const recipeSheetY = height * 0.68;
-    this.add.image(recipeSheetX, recipeSheetY, 'recipesheet')
+    this.add
+      .image(recipeSheetX, recipeSheetY, "recipesheet")
       .setDisplaySize(recipeSheetWidth, recipeSheetHeight)
       .setDepth(1);
     this.stationHighlights.push({
-      image: this.add.image(recipeSheetX, recipeSheetY, 'station-recipesheet')
+      image: this.add
+        .image(recipeSheetX, recipeSheetY, "station-recipesheet")
         .setDisplaySize(recipeSheetWidth, recipeSheetHeight)
         .setDepth(1.1)
         .setVisible(false),
@@ -351,7 +389,8 @@ export default class StarterScene extends Phaser.Scene {
       760 * scaleX,
       268 * scaleY,
     );
-    this.chef = this.physics.add.sprite(170 * scaleX, 345 * scaleY, 'chef', 0)
+    this.chef = this.physics.add
+      .sprite(170 * scaleX, 345 * scaleY, "chef", 0)
       .setScale(0.35)
       .setDepth(2);
     this.chef.setCollideWorldBounds(true);
@@ -384,7 +423,9 @@ export default class StarterScene extends Phaser.Scene {
 
       addBlocker(
         ...bounds,
-        () => { this.queuedStool = stool; },
+        () => {
+          this.queuedStool = stool;
+        },
         () => !this.onIsland,
       );
     };
@@ -394,17 +435,25 @@ export default class StarterScene extends Phaser.Scene {
 
     addStool(
       [202, 313, 245, 368],
-      'left-stool',
+      "left-stool",
       [234, 379],
-      [[234, 352], [251, 326], [275, 316]],
+      [
+        [234, 352],
+        [251, 326],
+        [275, 316],
+      ],
       [186, 379],
     );
 
     addStool(
       [545, 313, 589, 368],
-      'right-stool',
+      "right-stool",
       [555, 379],
-      [[555, 352], [537, 326], [515, 316]],
+      [
+        [555, 352],
+        [537, 326],
+        [515, 316],
+      ],
       [605, 379],
     );
 
@@ -488,6 +537,9 @@ export default class StarterScene extends Phaser.Scene {
       const card = new RecipeCard(this, recipe, (seconds) => {
         this.currentRecipe = recipe;
         this.recipeScore = 0;
+        this.clockElapsedMilliseconds = 0;
+        this.clockDisplayedSeconds = 0;
+        this.clockText.setText("00:00");
         this.stepIndex = 0;
         this.results = [];
         this.timeLeft = seconds;
@@ -536,6 +588,20 @@ export default class StarterScene extends Phaser.Scene {
       if (this.nextStation() === null) {
         const recipe = this.currentRecipe;
         this.currentRecipe = null;
+        const playerId = Number(localStorage.getItem("playerId"));
+        if (Number.isInteger(playerId) && playerId > 0) {
+          addRecipeAttempt(
+            playerId,
+            recipe.id,
+            recipe.version,
+            this.recipeScore,
+            true,
+            Math.floor(this.clockElapsedMilliseconds),
+          ).catch((error) => {
+            console.error("Failed to save completed recipe", error);
+          });
+        }
+
         new RecipeSummary(this, recipe, this.results, this.recipeScore, () =>
           this.openRecipeMenu(),
         ).open();
@@ -555,10 +621,7 @@ export default class StarterScene extends Phaser.Scene {
     const body = this.chef.body;
     const [x, y] = stool.start;
 
-    body.reset(
-      this.chef.x + x - body.center.x,
-      this.chef.y + y - body.bottom,
-    );
+    body.reset(this.chef.x + x - body.center.x, this.chef.y + y - body.bottom);
 
     playClimb(this, this.chef, stool.route, stool.waypoints, () => {
       this.islandReturn = stool.floorReturn;
@@ -570,11 +633,17 @@ export default class StarterScene extends Phaser.Scene {
   climbToUpperShelf() {
     const sinkPosition = { x: this.chef.x, y: this.chef.y };
 
-    playClimb(this, this.chef, 'fridge-right', this.fridgeClimbWaypoints, () => {
-      this.fridgeReturn = sinkPosition;
-      this.onUpperShelf = true;
-      this.chef.body.setBoundsRectangle(this.upperShelfBounds);
-    });
+    playClimb(
+      this,
+      this.chef,
+      "fridge-right",
+      this.fridgeClimbWaypoints,
+      () => {
+        this.fridgeReturn = sinkPosition;
+        this.onUpperShelf = true;
+        this.chef.body.setBoundsRectangle(this.upperShelfBounds);
+      },
+    );
   }
 
   update(time, delta) {
@@ -590,16 +659,12 @@ export default class StarterScene extends Phaser.Scene {
 
     this.clockElapsedMilliseconds += delta;
 
-    const elapsedSeconds = Math.floor(
-      this.clockElapsedMilliseconds / 1000,
-    );
+    const elapsedSeconds = Math.floor(this.clockElapsedMilliseconds / 1000);
 
     if (elapsedSeconds !== this.clockDisplayedSeconds) {
       this.clockDisplayedSeconds = elapsedSeconds;
 
-      const minutes = String(
-        Math.floor(elapsedSeconds / 60),
-      ).padStart(2, "0");
+      const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
 
       const seconds = String(elapsedSeconds % 60).padStart(2, "0");
 
@@ -644,17 +709,22 @@ export default class StarterScene extends Phaser.Scene {
       body.bottom,
     );
 
-    if (!this.onIsland && !this.onUpperShelf && horizontal < 0 && atSinkClimbPoint) {
+    if (
+      !this.onIsland &&
+      !this.onUpperShelf &&
+      horizontal < 0 &&
+      atSinkClimbPoint
+    ) {
       this.interactPrompt.setVisible(false);
       this.climbToUpperShelf();
       return;
     }
 
     if (
-      this.onUpperShelf
-      && vertical > 0
-      && body.center.x <= this.fridgeExitX
-      && body.bottom >= this.upperShelfBounds.bottom - 1
+      this.onUpperShelf &&
+      vertical > 0 &&
+      body.center.x <= this.fridgeExitX &&
+      body.bottom >= this.upperShelfBounds.bottom - 1
     ) {
       this.onUpperShelf = false;
       body.setBoundsRectangle(null);
@@ -691,7 +761,11 @@ export default class StarterScene extends Phaser.Scene {
       );
       image.setVisible(overlapping);
 
-      if (STATION_GAMES[key] && overlapping && (!this.onIsland || key === nextStation)) {
+      if (
+        STATION_GAMES[key] &&
+        overlapping &&
+        (!this.onIsland || key === nextStation)
+      ) {
         const distance = Phaser.Math.Distance.Between(
           this.chef.x,
           this.chef.y,
@@ -705,7 +779,9 @@ export default class StarterScene extends Phaser.Scene {
       }
     });
 
-    this.interactPrompt.setVisible(this.activeStation !== null || this.onIsland);
+    this.interactPrompt.setVisible(
+      this.activeStation !== null || this.onIsland,
+    );
     if (this.onIsland && !this.activeStation) {
       this.interactPrompt.setText("[E] Climb down");
       if (pressedE) {

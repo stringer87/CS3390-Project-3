@@ -67,6 +67,13 @@ export default class MiniGame {
 
     addPoints(amount) {
         this.points = this.points + amount;
+        if (amount < 0) {
+            this.getSoundController()?.playBackSound();
+        }
+    }
+
+    getSoundController() {
+        return this.scene.registry.get('soundController') ?? null;
     }
 
     delayedCall(delay, callback) {
@@ -81,6 +88,7 @@ export default class MiniGame {
         if (this.isOver) return;
         this.isOver = true;
 
+        this.getSoundController()?.playStationComplete();
         this.cleanup();
         this.onFinish(this.points);
     }

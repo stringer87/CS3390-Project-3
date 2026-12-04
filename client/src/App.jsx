@@ -40,6 +40,7 @@ export default function App() {
   function startGame() {
     const controller = soundController ?? new SoundController(settings);
     if (!soundController) setSoundController(controller);
+    controller.applySettings(settings);
     controller.playMusic();
     setStarted(true);
   }

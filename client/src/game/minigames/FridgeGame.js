@@ -11,14 +11,14 @@ const FRIDGE_ITEMS = [
 
 export default class FridgeGame extends MiniGame {
   build(screenWidth, screenHeight) {
-    this.neededItems = [];
-    this.grabbedItems = [];
+    this.neededItems = new Set();
+    this.grabbedItems = new Set();
     this.itemPictures = [];
     this.isDoneGrabbing = false;
 
     for (const ingredient of this.recipe.ingredients) {
       if (FRIDGE_ITEMS.includes(ingredient.ingredientId)) {
-        this.neededItems.push(ingredient.ingredientId);
+        this.neededItems.add(ingredient.ingredientId);
       }
     }
 
@@ -79,18 +79,23 @@ export default class FridgeGame extends MiniGame {
     const clickedItem = this.findClickedItem(pointer);
     if (clickedItem === null) return;
 
-    if (this.neededItems.includes(clickedItem.name)) {
+    if (this.neededItems.has(clickedItem.name)) {
       this.addPoints(50);
-      this.grabbedItems.push(clickedItem.name);
+      this.grabbedItems.add(clickedItem.name);
       clickedItem.picture.setVisible(false);
+      this.getSoundController()?.playClick?.();
     } else {
       this.addPoints(-10);
+      this.getSoundController()?.playWrongAction();
       this.scene.cameras.main.shake(100, 0.005);
     }
 
-    if (this.grabbedItems.length === this.neededItems.length) {
+    if (
+      this.neededItems.size > 0 &&
+      this.grabbedItems.size === this.neededItems.size
+    ) {
       this.isDoneGrabbing = true;
-      this.delayedCall(500, () => this.finish());
+      this.finish();
     }
   }
 

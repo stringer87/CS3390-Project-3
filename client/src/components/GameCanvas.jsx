@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { useEffect, useRef } from "react";
 import { gameConfig } from "../game/config.js";
 
-export default function GameCanvas({ onMainMenu }) {
+export default function GameCanvas({ onMainMenu, soundController }) {
   const container = useRef(null);
 
   useEffect(() => {
@@ -27,6 +27,8 @@ export default function GameCanvas({ onMainMenu }) {
           parent: container.current,
         });
 
+        game.registry.set("soundController", soundController);
+        soundController?.attachSoundManager(game.sound);
         game.events.on("main-menu", handleMainMenu);
       },
       (error) => {
@@ -38,11 +40,12 @@ export default function GameCanvas({ onMainMenu }) {
       cancelled = true;
 
       if (game) {
+        soundController?.detachSoundManager(game.sound);
         game.events.off("main-menu", handleMainMenu);
         game.destroy(true);
       }
     };
-  }, [onMainMenu]);
+  }, [onMainMenu, soundController]);
 
   return <div ref={container} className="game-canvas" />;
 }

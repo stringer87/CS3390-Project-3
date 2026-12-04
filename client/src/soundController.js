@@ -9,13 +9,6 @@ const MUSIC_TRACKS = [
   "08_Silent_Night_loop.wav",
 ];
 
-const EFFECT_FILES = {
-  back: "back_001.ogg",
-  chop: "glass_006.ogg",
-  confirmation: "confirmation_001.ogg",
-  fridgePick: "drop_003.ogg",
-};
-
 function toVolume(value) {
   return Number.isFinite(value)
     ? Math.max(0, Math.min(100, value)) / 100
@@ -30,25 +23,12 @@ export default class SoundController {
     this.soundManager = null;
     this.musicRequested = false;
     this.disposed = false;
-
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    this.audioContext = AudioContext ? new AudioContext() : null;
-    this.effectsGain = this.audioContext?.createGain();
-    this.effectsGain?.connect(this.audioContext.destination);
-    this.wrongActionGain = this.audioContext?.createGain();
-    this.wrongActionGain?.connect(this.audioContext.destination);
-
-    this.effects = Object.fromEntries(
-      Object.entries(EFFECT_FILES).map(([name, file]) => {
-        const audio = new Audio(`/assets/audio/interactive-sounds/Audio/${file}`);
-        audio.preload = "auto";
-        const gain = name === "back" ? this.wrongActionGain : this.effectsGain;
-        if (gain) {
-          this.audioContext.createMediaElementSource(audio).connect(gain);
-        }
-        return [name, audio];
-      }),
-    );
+    this.effects = {
+      back: new Audio("/assets/audio/interactive-sounds/Audio/back_002.ogg"),
+      click: new Audio("/assets/audio/interactive-sounds/Audio/click_002.ogg"),
+      clickOven: new Audio("/assets/audio/interactive-sounds/Audio/click_003.ogg"),
+      confirmation: new Audio("/assets/audio/interactive-sounds/Audio/confirmation_001.ogg"),
+    };
 
     this.onAudioInput = () => {
       this.removeAudioInputListeners();
@@ -68,17 +48,12 @@ export default class SoundController {
     const { musicVolume, soundVolume, muted } = this.settings;
     const isMuted = Boolean(muted);
     const effectsVolume = toVolume(soundVolume);
-    const boostedVolume = effectsVolume * 1.5;
 
     this.audio.volume = toVolume(musicVolume);
     this.audio.muted = isMuted;
 
-    if (this.effectsGain) this.effectsGain.gain.value = boostedVolume;
-    if (this.wrongActionGain) {
-      this.wrongActionGain.gain.value = effectsVolume * 3;
-    }
-    for (const [name, audio] of Object.entries(this.effects)) {
-      audio.volume = this.audioContext ? 1 : Math.min(1, name === "back" ? effectsVolume * 3 : boostedVolume);
+    for (const audio of Object.values(this.effects)) {
+      audio.volume = effectsVolume;
       audio.muted = isMuted;
     }
 
@@ -98,36 +73,34 @@ export default class SoundController {
   }
 
   playWrongAction() {
-    this.playBackSound();
+    this.playEffect("back");
   }
 
   playBackSound() {
     this.playEffect("back");
   }
 
-  playChop() {
-    this.playEffect("chop");
+  playClick() {
+    this.playEffect("click");
+  }
+
+  playOvenOn() {
+    this.playEffect("clickOven");
   }
 
   playStationComplete() {
-    for (const [name, audio] of Object.entries(this.effects)) {
-      if (name === "confirmation") continue;
-      audio.pause();
-      audio.currentTime = 0;
-    }
     this.playEffect("confirmation");
-  }
-
-  playFridgePick() {
-    this.playEffect("fridgePick");
   }
 
   playEffect(name) {
     if (this.disposed) return;
-    const audio = this.effects[name];
+    const template = this.effects[name];
+    if (!template) return;
 
-    this.resumeEffects();
-    audio.currentTime = 0;
+    const audio = template.cloneNode();
+    const { soundVolume, muted } = this.settings;
+    audio.volume = toVolume(soundVolume);
+    audio.muted = Boolean(muted);
     audio.play().catch((error) => {
       if (error.name !== "AbortError") {
         console.error(`Failed to play the ${name} sound.`, error);
@@ -158,7 +131,7 @@ export default class SoundController {
   playNextTrack() {
     if (this.disposed) return;
     this.trackIndex = (this.trackIndex + 1) % MUSIC_TRACKS.length;
-    this.audio.src = `/assets/audio/MUSIC/${MUSIC_TRACKS[this.trackIndex]}`;
+    this.audio.src = `/assets/audio/interactive-sounds/MUSIC/${MUSIC_TRACKS[this.trackIndex]}`;
     this.playMusic();
   }
 

@@ -104,6 +104,7 @@ export default class OvenGame extends MiniGame {
     flipSwitch() {
         this.isOn = !this.isOn;
         this.showSwitch();
+        this.getSoundController()?.playOvenOn();
 
         if (this.isOn) {
             if (this.secondsBaked === 0) this.addPoints(50);

@@ -816,6 +816,7 @@ export default class StarterScene extends Phaser.Scene {
         this.openMiniGame(Game, textureKey);
       } else {
         this.recipeScore -= 10;
+        this.registry.get('soundController')?.playBackSound();
       }
     }
   }

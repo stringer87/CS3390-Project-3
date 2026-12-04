@@ -161,6 +161,7 @@ export default class ChopGame extends MiniGame {
             this.addPoints(10);
         }
 
+        this.getSoundController()?.playClick();
         this.playChop();
         this.drawSlices();
         this.drawDottedLines();
@@ -180,6 +181,8 @@ export default class ChopGame extends MiniGame {
         });
         this.scene.cameras.main.shake(80, 0.003);
     }
+    //this.getSoundController()?.playChop();
+    
 
     findClosestLine(swipeX) {
         let closestLine = null;

@@ -97,7 +97,7 @@ export default function App() {
 
   return (
     <main>
-      <GameCanvas />
+      <GameCanvas onMainMenu={() => setStarted(false)} />
     </main>
   );
 }

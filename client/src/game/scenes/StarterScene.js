@@ -460,6 +460,12 @@ export default class StarterScene extends Phaser.Scene {
     this.closeKey = this.input.keyboard.addKey(
       Phaser.Input.Keyboard.KeyCodes.ESC,
     );
+    this.mainMenuKey = this.input.keyboard.addKey(
+      Phaser.Input.Keyboard.KeyCodes.M,
+    );
+    this.recipePickerKey = this.input.keyboard.addKey(
+      Phaser.Input.Keyboard.KeyCodes.N,
+    );
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       if (this.miniGame) {
@@ -468,13 +474,25 @@ export default class StarterScene extends Phaser.Scene {
       }
     });
 
-    const menu = new RecipeMenu(this, recipes, (recipe) => {
+    this.recipeMenu = new RecipeMenu(this, recipes, (recipe) => {
       this.currentRecipe = recipe;
       this.recipeScore = 0;
       this.stepIndex = 0;
       this.recipeInfo.setText(`Recipe: ${recipe.name}\nTest score: 0`);
     });
-    menu.open();
+    this.openRecipeMenu();
+  }
+
+  openRecipeMenu() {
+    if (this.recipeMenu.container) return;
+
+    this.cancelMiniGame();
+    this.chef.setVelocity(0, 0);
+    this.chef.stop();
+    this.chef.setFrame(IDLE_FRAMES[this.chefDirection]);
+    this.activeStation = null;
+    this.interactPrompt.setVisible(false);
+    this.recipeMenu.open();
   }
 
   nextStation() {
@@ -536,16 +554,35 @@ export default class StarterScene extends Phaser.Scene {
   }
 
   update(time, delta) {
-    this.clockElapsedMilliseconds += delta;
-    const elapsedSeconds = Math.floor(this.clockElapsedMilliseconds / 1000);
-    if (elapsedSeconds !== this.clockDisplayedSeconds) {
-      this.clockDisplayedSeconds = elapsedSeconds;
-      const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-      const seconds = String(elapsedSeconds % 60).padStart(2, '0');
-      this.clockText.setText(`${minutes}:${seconds}`);
-    }
+if (Phaser.Input.Keyboard.JustDown(this.mainMenuKey)) {
+  this.cancelMiniGame();
+  this.game.events.emit("main-menu");
+  return;
+}
 
-    if (!this.currentRecipe) return;
+if (Phaser.Input.Keyboard.JustDown(this.recipePickerKey)) {
+  this.openRecipeMenu();
+}
+
+this.clockElapsedMilliseconds += delta;
+
+const elapsedSeconds = Math.floor(
+  this.clockElapsedMilliseconds / 1000,
+);
+
+if (elapsedSeconds !== this.clockDisplayedSeconds) {
+  this.clockDisplayedSeconds = elapsedSeconds;
+
+  const minutes = String(
+    Math.floor(elapsedSeconds / 60),
+  ).padStart(2, "0");
+
+  const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+
+  this.clockText.setText(`${minutes}:${seconds}`);
+}
+
+if (this.recipeMenu.container || !this.currentRecipe) return;
     const pressedE = Phaser.Input.Keyboard.JustDown(this.interactKey);
     const pressedEscape = Phaser.Input.Keyboard.JustDown(this.closeKey);
 

@@ -6,20 +6,41 @@ export default function GameCanvas({ onMainMenu }) {
   const container = useRef(null);
 
   useEffect(() => {
-    const game = new Phaser.Game({
-      ...gameConfig,
-      parent: container.current,
-    });
+    let game;
+    let cancelled = false;
 
     function handleMainMenu() {
       onMainMenu();
     }
 
-    game.events.on("main-menu", handleMainMenu);
+    document.fonts.load('900 18px "Orbitron"').then(
+      (loadedFonts) => {
+        if (cancelled) return;
+
+        if (loadedFonts.length === 0) {
+          console.error("Orbitron bold font did not load.");
+          return;
+        }
+
+        game = new Phaser.Game({
+          ...gameConfig,
+          parent: container.current,
+        });
+
+        game.events.on("main-menu", handleMainMenu);
+      },
+      (error) => {
+        console.error("Failed to load Orbitron bold font.", error);
+      },
+    );
 
     return () => {
-      game.events.off("main-menu", handleMainMenu);
-      game.destroy(true);
+      cancelled = true;
+
+      if (game) {
+        game.events.off("main-menu", handleMainMenu);
+        game.destroy(true);
+      }
     };
   }, [onMainMenu]);
 

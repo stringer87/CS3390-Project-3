@@ -8,6 +8,7 @@ import MixGame from "../minigames/MixGame.js";
 import OvenGame from "../minigames/OvenGame.js";
 import recipes from "../data/recipes.json";
 import RecipeMenu from "../ui/RecipeMenu.js";
+import RecipeCard from "../ui/RecipeCard.js";
 
 const STATION_GAMES = {
   "fridge-door": { Game: FridgeGame, label: "Open fridge" },
@@ -127,6 +128,14 @@ export default class StarterScene extends Phaser.Scene {
       "assets/images/MINIGAMES/winter-potato-soup-combined-sprite-sheet.png",
       { frameWidth: 256, frameHeight: 192 },
     );
+
+    // Recipe sheets
+    this.load.image("sheet-sugar_cookies", "assets/images/RECIPE_SHEETS/sugar-cookies-recipe-clipboard.png");
+    this.load.image("sheet-chicken_pot_pie", "assets/images/RECIPE_SHEETS/chicken-pot-pie-recipe-clipboard.png");
+    this.load.image("sheet-roasted_winter_veggies", "assets/images/RECIPE_SHEETS/roasted-winter-veggies-recipe-clipboard.png");
+    this.load.image("sheet-salad", "assets/images/RECIPE_SHEETS/holiday-salad-recipe-clipboard.png");
+    this.load.image("sheet-winter_potato_soup", "assets/images/RECIPE_SHEETS/winter-potato-soup-recipe-clipboard.png");
+
     this.load.image("wooden-spoon", "assets/images/MINIGAMES/wooden_spoon.png");
     this.load.spritesheet(
       "pot-mix",
@@ -475,10 +484,14 @@ export default class StarterScene extends Phaser.Scene {
     });
 
     this.recipeMenu = new RecipeMenu(this, recipes, (recipe) => {
-      this.currentRecipe = recipe;
-      this.recipeScore = 0;
-      this.stepIndex = 0;
-      this.recipeInfo.setText(`Recipe: ${recipe.name}\nTest score: 0`);
+      const card = new RecipeCard(this, recipe, (seconds) => {
+        this.currentRecipe = recipe;
+        this.recipeScore = 0;
+        this.stepIndex = 0;
+        this.timeLeft = seconds;
+        this.recipeInfo.setText(`Recipe: ${recipe.name}\nTest score: 0`);
+      });
+      card.open();
     });
     this.openRecipeMenu();
   }
@@ -554,35 +567,35 @@ export default class StarterScene extends Phaser.Scene {
   }
 
   update(time, delta) {
-if (Phaser.Input.Keyboard.JustDown(this.mainMenuKey)) {
-  this.cancelMiniGame();
-  this.game.events.emit("main-menu");
-  return;
-}
+    if (Phaser.Input.Keyboard.JustDown(this.mainMenuKey)) {
+      this.cancelMiniGame();
+      this.game.events.emit("main-menu");
+      return;
+    }
 
-if (Phaser.Input.Keyboard.JustDown(this.recipePickerKey)) {
-  this.openRecipeMenu();
-}
+    if (Phaser.Input.Keyboard.JustDown(this.recipePickerKey)) {
+      this.openRecipeMenu();
+    }
 
-this.clockElapsedMilliseconds += delta;
+    this.clockElapsedMilliseconds += delta;
 
-const elapsedSeconds = Math.floor(
-  this.clockElapsedMilliseconds / 1000,
-);
+    const elapsedSeconds = Math.floor(
+      this.clockElapsedMilliseconds / 1000,
+    );
 
-if (elapsedSeconds !== this.clockDisplayedSeconds) {
-  this.clockDisplayedSeconds = elapsedSeconds;
+    if (elapsedSeconds !== this.clockDisplayedSeconds) {
+      this.clockDisplayedSeconds = elapsedSeconds;
 
-  const minutes = String(
-    Math.floor(elapsedSeconds / 60),
-  ).padStart(2, "0");
+      const minutes = String(
+        Math.floor(elapsedSeconds / 60),
+      ).padStart(2, "0");
 
-  const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+      const seconds = String(elapsedSeconds % 60).padStart(2, "0");
 
-  this.clockText.setText(`${minutes}:${seconds}`);
-}
+      this.clockText.setText(`${minutes}:${seconds}`);
+    }
 
-if (this.recipeMenu.container || !this.currentRecipe) return;
+    if (this.recipeMenu.container || !this.currentRecipe) return;
     const pressedE = Phaser.Input.Keyboard.JustDown(this.interactKey);
     const pressedEscape = Phaser.Input.Keyboard.JustDown(this.closeKey);
 

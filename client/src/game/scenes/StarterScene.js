@@ -8,6 +8,7 @@ const STATION_GAMES = {
   "fridge-door": { Game: FridgeGame, label: "Open fridge" },
   "cutting-board": { Game: ChopGame, label: "Chop ingredients" },
   "mixing-bowl": { Game: MixGame, label: "Mix ingredients" },
+  "stove-pot": { Game: MixGame, label: "Mix ingredients" },
 };
 
 //[x, y, width, height]

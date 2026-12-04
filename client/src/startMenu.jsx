@@ -4,7 +4,6 @@ import {
   Gift,
   Settings,
   Play,
-  Volume2,
   Star,
   Trophy,
 } from "lucide-react";
@@ -18,8 +17,6 @@ export default function StartMenu({
   onLeaderboard,
   onGift,
   onSettings,
-  onToggleSound,
-  soundOn = true,
   playerName = "Chef",
   playerTitle = "Head Baker",
   level,
@@ -68,6 +65,7 @@ export default function StartMenu({
         </div>
 
         <div className="start-menu__status">
+          {/*
           <div
             className="start-menu__currency"
             aria-label={`${displayedScore.toLocaleString()} stars`}
@@ -75,15 +73,7 @@ export default function StartMenu({
             <Star aria-hidden="true" />
             <strong>{displayedScore.toLocaleString()}</strong>
           </div>
-          <button
-            className="start-menu__round"
-            type="button"
-            aria-label="Daily gift"
-            onClick={onGift}
-            disabled={!onGift}
-          >
-            <Gift aria-hidden="true" />
-          </button>
+          */}
           <button
             className="start-menu__round start-menu__leaderboard"
             type="button"
@@ -113,7 +103,7 @@ export default function StartMenu({
           <span>Christmas</span>
           <strong>Cooking</strong>
         </h1>
-        <p className="start-menu__tagline">Bake a little holiday magic</p>
+        <p className="start-menu__tagline">Make a little holiday magic</p>
 
         <button
           className="start-menu__play"
@@ -169,14 +159,6 @@ export default function StartMenu({
         <span>
           {daysLeft != null && `Holiday season · ${daysLeft} days left`}
         </span>
-        <button
-          type="button"
-          onClick={onToggleSound}
-          disabled={!onToggleSound}
-          aria-label={soundOn ? "Mute sound" : "Turn sound on"}
-        >
-          <Volume2 aria-hidden="true" /> Sound {soundOn ? "on" : "off"}
-        </button>
       </footer>
     </main>
   );

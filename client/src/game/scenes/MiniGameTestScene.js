@@ -46,9 +46,15 @@ export default class MiniGameTestScene extends Phaser.Scene {
         this.info = this.add.text(20, 20, '', { fontSize: '18px', color: '#ffffff' });
         this.showInfo();
 
-        this.input.keyboard.on('keydown', (event) => {
-            const key = event.key.toLowerCase();
-            if (this.miniGame) return;
+    this.input.keyboard.on('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      if (this.miniGame) {
+        if (event.key === 'Escape') {
+          this.miniGame.cancel();
+          this.miniGame = null;
+        }
+        return;
+      }
 
             if (event.key >= '1' && event.key <= '5') {
                 this.recipeIndex = Number(event.key) - 1;

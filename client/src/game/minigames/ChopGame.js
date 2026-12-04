@@ -165,7 +165,7 @@ export default class ChopGame extends MiniGame {
 
         if (this.isVeggieDone()) {
             this.isPaused = true;
-            this.scene.time.delayedCall(1000, () => this.goToNextVeggie());
+            this.delayedCall(1000, () => this.goToNextVeggie());
         }
     }
 

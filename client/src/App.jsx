@@ -47,6 +47,7 @@ export default function App() {
 
         if (response.status === 404) {
           localStorage.removeItem("playerId");
+          localStorage.removeItem("playerName");
           return;
         }
 
@@ -55,6 +56,7 @@ export default function App() {
         }
 
         const savedPlayer = await response.json();
+        localStorage.setItem("playerName", savedPlayer.displayName);
         setPlayer(savedPlayer);
       } catch (error) {
         console.error("Failed to load saved player", error);
@@ -72,6 +74,7 @@ export default function App() {
         onBack={() => setSettingsOpen(false)}
         onSave={(savedPlayer) => {
           localStorage.setItem("playerId", String(savedPlayer.id));
+          localStorage.setItem("playerName", savedPlayer.displayName);
           setPlayer(savedPlayer);
           setSettingsOpen(false);
         }}
